@@ -87,7 +87,7 @@ I treat the donor split as the main test, because it shows how a model does on d
 
 ## Results
 
-All three methods looked accurate on random splits (AUC 0.732 to 0.996), but none carried over clearly to donors they had not seen. Keeping each well whole lowered the AUCs (0.663 to 0.903), and holding out whole donors lowered them further. The handcrafted features gave the only donor-split AUC above 0.5 (0.590), which ranked first of the 10 donor labellings (p = 0.10). Both neural-network methods stayed at chance, ranking third and second of the 10 labellings (0.418, p = 0.30; 0.448, p = 0.20). 
+All three methods looked accurate on random splits (AUC 0.732 to 0.996), but none carried over clearly to donors they had not seen. Keeping each well whole lowered the AUCs (0.663 to 0.903), and holding out whole donors lowered them further. The handcrafted features gave the only donor-split AUC above 0.5 (0.590), which ranked first of the 10 donor labellings (p = 0.10). Both neural-network methods stayed at chance, ranking third and second of the 10 labellings (0.418, p = 0.30; 0.448, p = 0.20).
 
 Within donors, all three scores tended to rise with nuclei count, which means cell density can affect an image score. The pipeline itself can carry a signal to unseen donors: osmotic stress and a planted DAPI blur were picked up in held-out donors with AUCs of 0.995 to 1.000. No guardrail failed. The two WARNs were the P29 date mismatch (day 6 in vitro in the Zenodo table and day 17 in IDR) and the Part 3 isogenic reading.
 
