@@ -1,22 +1,12 @@
 #!/usr/bin/env python3
-# =============================================================================
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Part3_CNN_code.py
-# Purpose : ResNet18 (ImageNet weights) fine-tuned in PyTorch on the 224 px tiles
-#           for ALS vs control, compared under a random tile split, a random
-#           field split and a leave-one-donor-out split; a linear probe
-#           (logistic regression) on frozen ImageNet ResNet18 features; shuffled-
-#           label, planted-artifact, arbitrary-grouping and stress positive
-#           controls; scoring of the isogenic line and the new lines.
-# Usage   : python Part3_CNN_code.py
-# Inputs  : Part1c/Part1c_MN_data.xlsx, Part1c/Part1c_MN_guardrails.txt,
-#           data/Part1c_MN_tiles_uint8.npy, data/Part1c_MN_proj_uint16.npy,
-#           Part2/Part2_MN_features.xlsx, Part2/Part2_MN_guardrails.txt
-# Outputs : Part3/Part3_MN_cnn.xlsx, Part3/Part3_MN_log.txt, Part3/Part3_MN_guardrails.txt,
-#           Part3/Part3_MN_1_training.svg/.png, Part3/Part3_MN_2_comparison.svg/.png,
-#           data/Part3_MN_field_embeddings.npy (row i = field_index i; NaN without kept tiles)
-# Seeds   : 735921 (random splits), 482617 (CNN initialisation, batch order and
-#           augmentation), 908213 (shuffled labels, planted artifact, check sample)
-# =============================================================================
+# Fine-tuned ResNet18 and a linear probe on frozen ResNet18 features, tested
+# with random and donor splits and controls.
+# Usage  : python Part3_CNN_code.py
+# Outputs: Part3/ (log, guardrails, workbook, figures),
+#          data/Part3_MN_field_embeddings.npy
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 import copy
 import itertools
 import os

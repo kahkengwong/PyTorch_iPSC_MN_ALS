@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
-# =============================================================================
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Part1a_Download_code.py
-# Purpose : Download the annotation table of Zenodo record 4664177, list the
-#           Zenodo zip remotely, and download only the images used in this study
-#           (DAPI, BIII, TDP-43; two middle z-planes; fields not marked exclude),
-#           with retries and resume.
-# Usage   : python Part1a_Download_code.py list    (annotation table and zip index)
-#           python Part1a_Download_code.py fetch   (downloads the selected files)
-# Outputs : data/annotations_fluoMNs_subset.csv, Part1a/Part1a_MN_download.xlsx,
-#           Part1a/Part1a_MN_log.txt, Part1a/Part1a_MN_guardrails_list.txt,
-#           Part1a/Part1a_MN_guardrails_fetch.txt, data/raw/<zip member paths>
-# =============================================================================
+# Downloads the Zenodo 4664177 annotation table and only the images needed
+# from the 23.9 GB zip, with retries and resume.
+# Usage  : python Part1a_Download_code.py list    (annotation table and zip index)
+#          python Part1a_Download_code.py fetch   (selected images; rerun to resume)
+# Outputs: Part1a/ (log, guardrails, workbook), data/annotations_fluoMNs_subset.csv,
+#          data/raw/
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 import io
 import os
 import re

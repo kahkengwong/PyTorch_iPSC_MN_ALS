@@ -1,21 +1,11 @@
 #!/usr/bin/env python3
-# =============================================================================
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Part1c_Data_code.py
-# Purpose : Field table, donor map, max projections, 224 px tiles and field QC
-#           for the Zenodo 4664177 subset of IDR idr0112 (iPSC-derived motor
-#           neurons from healthy and VCP-mutant ALS donors) plus the extra IDR
-#           wells from Part1b (isogenic line on P16; P03 stress plate).
-# Usage   : python Part1c_Data_code.py
-# Inputs  : data/annotations_fluoMNs_subset.csv, data/annotations_idr_extra.csv,
-#           Part1a/Part1a_MN_download.xlsx, Part1b/Part1b_MN_IDR_download.xlsx,
-#           data/raw/ (Part1a and Part1b), IDR idr0112 annotation (GitHub)
-# Outputs : Part1c/Part1c_MN_data.xlsx, Part1c/Part1c_MN_log.txt,
-#           Part1c/Part1c_MN_guardrails.txt,
-#           Part1c/Part1c_MN_1_example_fields.svg/.png,
-#           Part1c/Part1c_MN_2_fields_per_line.svg/.png,
-#           data/Part1c_MN_proj_uint16.npy, data/Part1c_MN_tiles_uint8.npy
-# Seeds   : 374096 (pixel sampling for plate scaling), 100272 (planted QC fields)
-# =============================================================================
+# Builds the field table, maximum projections, 224 px tiles, and field QC.
+# Usage  : python Part1c_Data_code.py
+# Outputs: Part1c/ (log, guardrails, workbook, figures),
+#          data/Part1c_MN_proj_uint16.npy, data/Part1c_MN_tiles_uint8.npy
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 import os
 import shutil
 import string

@@ -1,21 +1,11 @@
 #!/usr/bin/env python3
-# =============================================================================
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Part4_Validation_code.py
-# Purpose : Validation of the three ALS scores (handcrafted features + LR, linear
-#           probe on frozen ResNet18 features, fine-tuned ResNet18): held-out
-#           scores by donor, the isogenic line against its two parent clones, the
-#           new lines on P28, a cell-count check within donors, and close-ups of
-#           the highest- and lowest-scoring held-out tiles.
-# Usage   : python Part4_Validation_code.py
-# Inputs  : Part1c/Part1c_MN_data.xlsx, data/Part1c_MN_tiles_uint8.npy,
-#           Part2/Part2_MN_features.xlsx, Part3/Part3_MN_cnn.xlsx,
-#           data/Part3_MN_field_embeddings.npy, and the guardrail files of
-#           Part1c, Part2 and Part3
-# Outputs : Part4/Part4_MN_validation.xlsx, Part4/Part4_MN_log.txt,
-#           Part4/Part4_MN_guardrails.txt, Part4/Part4_MN_1_validation.svg/.png,
-#           Part4/Part4_MN_2_closeups.svg/.png
-# Seeds   : 169054 (bootstrap), 908213 (permutations and planted control)
-# =============================================================================
+# Compares the three ALS scores by donor, on the isogenic and new lines, and
+# against cell count, with tile close-ups.
+# Usage  : python Part4_Validation_code.py
+# Outputs: Part4/ (log, guardrails, workbook, figures)
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 import os
 import sys
 import time

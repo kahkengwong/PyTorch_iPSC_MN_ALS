@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
-# =============================================================================
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Part1b_Download_IDR_code.py
-# Purpose : Download the wells that the Zenodo subset leaves out, from the IDR
-#           idr0112 FTP site over HTTPS: the isogenic corrected line (plate P16,
-#           wells B5 and C5) and the untreated and osmotic-stress TDP-43 wells
-#           of plate P03 (stress positive control; this plate has no tubulin
-#           stain). Two middle z-planes; DAPI, BIII (where stained) and TDP-43.
-# Usage   : python Part1b_Download_IDR_code.py list    (reads the folder listings)
-#           python Part1b_Download_IDR_code.py fetch   (downloads; rerun to resume)
-# Outputs : Part1b/Part1b_MN_IDR_download.xlsx, Part1b/Part1b_MN_log.txt,
-#           Part1b/Part1b_MN_guardrails_list.txt, Part1b/Part1b_MN_guardrails_fetch.txt,
-#           data/annotations_idr_extra.csv, data/raw/idr_extra/
-# =============================================================================
+# Downloads the isogenic wells (P16) and the stress-plate wells (P03) from IDR
+# idr0112, which the Zenodo subset leaves out.
+# Usage  : python Part1b_Download_IDR_code.py list    (reads the folder listings)
+#          python Part1b_Download_IDR_code.py fetch   (downloads; rerun to resume)
+# Outputs: Part1b/ (log, guardrails, workbook), data/annotations_idr_extra.csv,
+#          data/raw/idr_extra/
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 import os
 import re
 import sys

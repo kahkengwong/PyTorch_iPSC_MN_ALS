@@ -1,19 +1,11 @@
 #!/usr/bin/env python3
-# =============================================================================
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Part2_Features_code.py
-# Purpose : Handcrafted per-field features (nuclei, TDP-43, neurites) and an
-#           L2 logistic regression for ALS vs control, compared under a random
-#           field split and a leave-one-donor-out split, with shuffled-label,
-#           planted-signal, arbitrary-grouping and stress positive controls,
-#           and scoring of the isogenic line and the new lines.
-# Usage   : python Part2_Features_code.py
-# Inputs  : Part1c/Part1c_MN_data.xlsx, Part1c/Part1c_MN_guardrails.txt,
-#           data/Part1c_MN_proj_uint16.npy
-# Outputs : Part2/Part2_MN_features.xlsx, Part2/Part2_MN_log.txt,
-#           Part2/Part2_MN_guardrails.txt,
-#           Part2/Part2_MN_1_features.svg/.png, Part2/Part2_MN_2_classifier.svg/.png
-# Seeds   : 735921 (random field split), 908213 (planted control and shuffled labels)
-# =============================================================================
+# Handcrafted field features and logistic regression, tested with random and
+# donor splits and controls.
+# Usage  : python Part2_Features_code.py
+# Outputs: Part2/ (log, guardrails, workbook, figures)
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 import itertools
 import os
 import sys
