@@ -87,7 +87,9 @@ I treat the donor split as the main test, because it shows how a model does on d
 
 ## Results
 
-All three methods looked accurate on random splits (AUC 0.732 to 0.996), but none carried over clearly to donors they had not seen. Keeping each well whole lowered the AUCs (0.663 to 0.903), and holding out whole donors lowered them further. The handcrafted features gave the only donor-split AUC above 0.5 (0.590), which ranked first of the 10 donor labellings (p = 0.10). Both neural-network methods stayed at chance, ranking third and second of the 10 labellings (0.418, p = 0.30; 0.448, p = 0.20). Within donors, all three scores tended to rise with nuclei count, which means cell density can affect an image score. The pipeline itself can carry a signal to unseen donors: osmotic stress and a planted DAPI blur were picked up in held-out donors with AUCs of 0.995 to 1.000. No guardrail failed. The two WARNs were the P29 date mismatch (day 6 in vitro in the Zenodo table and day 17 in IDR) and the Part 3 isogenic reading.
+All three methods looked accurate on random splits (AUC 0.732 to 0.996), but none carried over clearly to donors they had not seen. Keeping each well whole lowered the AUCs (0.663 to 0.903), and holding out whole donors lowered them further. The handcrafted features gave the only donor-split AUC above 0.5 (0.590), which ranked first of the 10 donor labellings (p = 0.10). Both neural-network methods stayed at chance, ranking third and second of the 10 labellings (0.418, p = 0.30; 0.448, p = 0.20). 
+
+Within donors, all three scores tended to rise with nuclei count, which means cell density can affect an image score. The pipeline itself can carry a signal to unseen donors: osmotic stress and a planted DAPI blur were picked up in held-out donors with AUCs of 0.995 to 1.000. No guardrail failed. The two WARNs were the P29 date mismatch (day 6 in vitro in the Zenodo table and day 17 in IDR) and the Part 3 isogenic reading.
 
 ### Data and quality control
 
@@ -123,7 +125,9 @@ All controls behaved as expected. Osmotic stress gave 1.000 within held-out dono
 | Frozen ResNet18 features + LR | | 0.824 | 0.730 | 0.418 (p = 0.30) |
 | Fine-tuned ResNet18 | 0.996 | 0.992 | 0.903 | 0.448 (p = 0.20) |
 
-Values are field AUCs (LR, logistic regression). The fine-tuned CNN separated fields from donors it had seen almost perfectly but was at chance on new donors. Its donor-split AUC (0.448) sat inside the range of the arbitrary groupings (0.035 to 0.449), and two further training seeds gave 0.470 and 0.482. During training, the donor-split AUC moved between 0.33 and 0.55, while the random tile and field splits climbed to 0.99 and the well split to 0.90. Keeping each well whole lowered the field AUC from 0.992 to 0.903, and the rest of the gap appeared only when whole donors were held out. Most of the inflation therefore comes from what the well split still shares (donors, lines, and plates), and a smaller part from shared wells.
+Values are field AUCs (LR, logistic regression). The fine-tuned CNN separated fields from donors it had seen almost perfectly but was at chance on new donors. Its donor-split AUC (0.448) sat inside the range of the arbitrary groupings (0.035 to 0.449), and two further training seeds gave 0.470 and 0.482. 
+
+During training, the donor-split AUC moved between 0.33 and 0.55, while the random tile and field splits climbed to 0.99 and the well split to 0.90. Keeping each well whole lowered the field AUC from 0.992 to 0.903, and the rest of the gap appeared only when whole donors were held out. Most of the inflation therefore comes from what the well split still shares (donors, lines, and plates), and a smaller part from shared wells.
 
 The controls again behaved as expected. Stress gave 1.000 within held-out donors, and the planted blur gave 1.000 with shuffled labels and 0.995 in two held-out donors (0.108 without the blur). Shuffled labels gave 0.473, and the arbitrary groupings averaged 0.206. On P16, the model trained without ALS-A scored the isogenic line above its parents (mean logit 2.10 against -1.27; AUC 0.083), the opposite of the pre-specified reading. The 96 fits took 25 minutes.
 
