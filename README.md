@@ -2,7 +2,9 @@
 
 This repository reanalyses the fluorescence images of iPSC-derived motor neurons from Verzat et al., *Neuropathology and Applied Neurobiology* 2022;48(2):e12770 ([doi:10.1111/nan.12770](https://doi.org/10.1111/nan.12770)). The neurons were grown from healthy donors and from donors with VCP mutations that cause amyotrophic lateral sclerosis (ALS).
 
-Here, each image field was scored for ALS using: (i) handcrafted features with logistic regression; (ii) logistic regression on frozen ImageNet ResNet18 features; (iii) ResNet18 fine-tuned in PyTorch. Each score was tested with random splits and with whole donors held out, alongside positive, negative, planted, and technical controls. The original study tested its CNNs with 10-fold cross-validation on randomly shuffled images. The random splits here are comparable to that design, while the well and donor splits test how the scores carry over to wells and donors that the models had not seen.
+Here, each image field was scored for ALS using: (i) handcrafted features with logistic regression; (ii) logistic regression on frozen ImageNet ResNet18 features; (iii) ResNet18 fine-tuned in PyTorch. Each score was tested with random splits and with whole donors held out, alongside positive, negative, planted, and technical controls. 
+
+The original study used 10-fold cross-validation on shuffled images. The well and donor splits here also test wells and donors that the models had not seen.
 
 ## Data
 
