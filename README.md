@@ -1,6 +1,8 @@
 # Image-based classification of iPSC-derived motor neurons from VCP-mutant ALS donors
 
-This repository reanalyses the fluorescence images of iPSC-derived motor neurons from Verzat et al., *Neuropathology and Applied Neurobiology* 2022;48(2):e12770 ([doi:10.1111/nan.12770](https://doi.org/10.1111/nan.12770)). The neurons were grown from healthy donors and from donors with VCP mutations that cause amyotrophic lateral sclerosis (ALS). I scored each image field for ALS in three ways: handcrafted features with logistic regression, logistic regression on frozen ImageNet ResNet18 features, and a ResNet18 fine-tuned in PyTorch. Each score was tested with random splits and with whole donors held out, alongside positive, negative, planted, and technical controls.
+This repository reanalyses the fluorescence images of iPSC-derived motor neurons from Verzat et al., *Neuropathology and Applied Neurobiology* 2022;48(2):e12770 ([doi:10.1111/nan.12770](https://doi.org/10.1111/nan.12770)). The neurons were grown from healthy donors and from donors with VCP mutations that cause amyotrophic lateral sclerosis (ALS). 
+
+Here, each image field was scored for ALS using: (i) manually curated features with logistic regression; (ii) logistic regression on frozen ImageNet ResNet18 features; (iii) ResNet18 fine-tuned in PyTorch. Each score was tested with random splits and with whole donors held out, alongside positive, negative, planted, and technical controls.
 
 ## Data
 
