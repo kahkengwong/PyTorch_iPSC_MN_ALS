@@ -3,7 +3,7 @@ GR-P1C-02	PASS	116/116 wells found in the IDR well map; cell line agrees in 116,
 GR-P1C-03	WARN	days in vitro differ between the annotation and IDR: P29: table D6, IDR D17 (12 wells). Both are kept in the field table
 GR-P1C-04	PASS	every line mapped to a donor: True; non-control donors and their lines: ALS-A = MUT1, MUT2, MUT_ISOGENIC; ALS-B = MUT3, MUT4; ALS-C = MUT5, MUT6; main set has 3 control and 2 ALS donors (expected 3 and 2); isogenic line donor ['ALS-A'] (expected ALS-A); fields per set isogenic 24, main 920, new_lines 60, stress_plate 280
 GR-P1C-05	PASS	7144/7144 image files found as listed by Part1a and Part1b (missing 0, wrong size 0)
-GR-P1C-06	PASS	336 GB free; projections and tiles need 12.1 GB
+GR-P1C-06	PASS	280 GB free; projections and tiles need 12.1 GB
 GR-P1C-07	PASS	1284/1284 fields read as 1080x1080 uint16 (0 errors); median DAPI plane-to-plane r 0.981, 0.0% of fields below 0.5
 GR-P1C-08	PASS	channel identity: TDP-43 is more nuclear than BIII in 99.8% of 994 evaluable fields (median nuclear:perinuclear ratio TDP-43 3.12, BIII 0.80)
 GR-P1C-09	PASS	planted QC controls on 30 passing fields: blurred DAPI flagged 100% (expected flagged), background-only flagged 100% (expected flagged), added 1% noise still passing 100% (expected to pass)

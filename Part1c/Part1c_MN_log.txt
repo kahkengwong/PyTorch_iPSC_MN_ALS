@@ -1,22 +1,23 @@
-[2027-01-01 05:37:38] Part1c start | root /home/wong/PyTorch_iPSC_MN_ALS | 30 worker processes
-[2027-01-01 05:37:38] GR-P1C-01 PASS: 1284 fields (980 Zenodo, 304 IDR extra), 8 plates; missing columns none; duplicate keys 0; DAPI and TDP-43 in every row True; rows without BIII 280 (all from the IDR extra wells: True); rows marked exclude 0
-[2027-01-01 05:37:38] GR-P1C-02 PASS: 116/116 wells found in the IDR well map; cell line agrees in 116, diagnosis in 116, treatment in 116
-[2027-01-01 05:37:38] GR-P1C-03 WARN: days in vitro differ between the annotation and IDR: P29: table D6, IDR D17 (12 wells). Both are kept in the field table
-[2027-01-01 05:37:38] IDR TDP-43 wells on these plates that are not used: 32 (CTRL1, CTRL2, CTRL3, CTRL4, CTRL5, MUT1, MUT2, MUT3, MUT4)
-[2027-01-01 05:37:38] GR-P1C-04 PASS: every line mapped to a donor: True; non-control donors and their lines: ALS-A = MUT1, MUT2, MUT_ISOGENIC; ALS-B = MUT3, MUT4; ALS-C = MUT5, MUT6; main set has 3 control and 2 ALS donors (expected 3 and 2); isogenic line donor ['ALS-A'] (expected ALS-A); fields per set isogenic 24, main 920, new_lines 60, stress_plate 280
-[2027-01-01 05:37:38] New lines (one screen only, held out): CTRL6, MUT5, MUT6. CTRL6 and ALS-C share sex and the age label 'fetal' in IDR; IDR does not say whether they come from the same person
-[2027-01-01 05:37:38] GR-P1C-05 PASS: 7144/7144 image files found as listed by Part1a and Part1b (missing 0, wrong size 0)
-[2027-01-01 05:37:38] GR-P1C-06 PASS: 336 GB free; projections and tiles need 12.1 GB
-[2027-01-01 05:37:49] Pass 1 (max projection): 1284/1284 fields | 0.2 min elapsed | about 0.0 min left | errors 0
-[2027-01-01 05:37:49] GR-P1C-07 PASS: 1284/1284 fields read as 1080x1080 uint16 (0 errors); median DAPI plane-to-plane r 0.981, 0.0% of fields below 0.5
-[2027-01-01 05:37:49] Channel maxima across all fields: {'DAPI': 33042, 'BIII': 65535, 'TDP-43': 65535}; saturation counted at {'DAPI': 65535, 'BIII': 65535, 'TDP-43': 65535}
-[2027-01-01 05:37:59] Pass 2 (QC and tiles): 1284/1284 fields | 0.1 min elapsed | about 0.0 min left | errors 0
-[2027-01-01 05:37:59] GR-P1C-08 PASS: channel identity: TDP-43 is more nuclear than BIII in 99.8% of 994 evaluable fields (median nuclear:perinuclear ratio TDP-43 3.12, BIII 0.80)
-[2027-01-01 05:38:03] GR-P1C-09 PASS: planted QC controls on 30 passing fields: blurred DAPI flagged 100% (expected flagged), background-only flagged 100% (expected flagged), added 1% noise still passing 100% (expected to pass)
-[2027-01-01 05:38:03] GR-P1C-10 PASS: 1246/1284 fields pass QC (97.0%); {'pass': 1246, 'empty': 38}; by set isogenic 100%, main 96%, new_lines 97%, stress_plate 99%; lowest line CTRL2 89%; main-set plates without both groups after QC: none
-[2027-01-01 05:38:03] GR-P1C-11 PASS: 15194 of 20544 tiles kept (76.2% of tiles in passing fields); 99th percentile of uint8 values in kept tiles DAPI 166, BIII 182, TDP-43 192 (pixels at 255: 0.26% at most); lines without kept tiles: none
-[2027-01-01 05:38:06] Wrote /home/wong/PyTorch_iPSC_MN_ALS/Part1c/Part1c_MN_1_example_fields.svg and .png
-[2027-01-01 05:38:07] Wrote /home/wong/PyTorch_iPSC_MN_ALS/Part1c/Part1c_MN_2_fields_per_line.svg and .png
-[2027-01-01 05:38:08] Wrote /home/wong/PyTorch_iPSC_MN_ALS/Part1c/Part1c_MN_data.xlsx
-[2027-01-01 05:38:08] Done: 1246/1284 fields pass QC, 15194 tiles kept
-[2027-01-01 05:38:08] Guardrails: 10 PASS / 1 WARN / 0 FAIL
+[2027-01-01 10:22:48] Part1c start | root /home/wong/PyTorch_iPSC_MN_ALS | 30 worker processes
+[2027-01-01 10:22:48] GR-P1C-01 PASS: 1284 fields (980 Zenodo, 304 IDR extra), 8 plates; missing columns none; duplicate keys 0; DAPI and TDP-43 in every row True; rows without BIII 280 (all from the IDR extra wells: True); rows marked exclude 0
+[2027-01-01 10:22:48] GR-P1C-02 PASS: 116/116 wells found in the IDR well map; cell line agrees in 116, diagnosis in 116, treatment in 116
+[2027-01-01 10:22:48] GR-P1C-03 WARN: days in vitro differ between the annotation and IDR: P29: table D6, IDR D17 (12 wells). Both are kept in the field table
+[2027-01-01 10:22:48] IDR TDP-43 wells on these plates that are not used: 32 (CTRL1, CTRL2, CTRL3, CTRL4, CTRL5, MUT1, MUT2, MUT3, MUT4)
+[2027-01-01 10:22:48] GR-P1C-04 PASS: every line mapped to a donor: True; non-control donors and their lines: ALS-A = MUT1, MUT2, MUT_ISOGENIC; ALS-B = MUT3, MUT4; ALS-C = MUT5, MUT6; main set has 3 control and 2 ALS donors (expected 3 and 2); isogenic line donor ['ALS-A'] (expected ALS-A); fields per set isogenic 24, main 920, new_lines 60, stress_plate 280
+[2027-01-01 10:22:48] New lines (one screen only, held out): CTRL6, MUT5, MUT6. CTRL6 and ALS-C share sex and the age label 'fetal' in IDR; IDR does not say whether they come from the same person
+[2027-01-01 10:22:49] GR-P1C-05 PASS: 7144/7144 image files found as listed by Part1a and Part1b (missing 0, wrong size 0)
+[2027-01-01 10:22:49] GR-P1C-06 PASS: 280 GB free; projections and tiles need 12.1 GB
+[2027-01-01 10:23:00] Pass 1 (max projection): 1284/1284 fields | 0.2 min elapsed | about 0.0 min left | errors 0
+[2027-01-01 10:23:00] GR-P1C-07 PASS: 1284/1284 fields read as 1080x1080 uint16 (0 errors); median DAPI plane-to-plane r 0.981, 0.0% of fields below 0.5
+[2027-01-01 10:23:00] Channel maxima across all fields: {'DAPI': 33042, 'BIII': 65535, 'TDP-43': 65535}; saturation counted at {'DAPI': 65535, 'BIII': 65535, 'TDP-43': 65535}
+[2027-01-01 10:23:10] Pass 2 (QC and tiles): 1284/1284 fields | 0.1 min elapsed | about 0.0 min left | errors 0
+[2027-01-01 10:23:10] GR-P1C-08 PASS: channel identity: TDP-43 is more nuclear than BIII in 99.8% of 994 evaluable fields (median nuclear:perinuclear ratio TDP-43 3.12, BIII 0.80)
+[2027-01-01 10:23:14] GR-P1C-09 PASS: planted QC controls on 30 passing fields: blurred DAPI flagged 100% (expected flagged), background-only flagged 100% (expected flagged), added 1% noise still passing 100% (expected to pass)
+[2027-01-01 10:23:14] GR-P1C-10 PASS: 1246/1284 fields pass QC (97.0%); {'pass': 1246, 'empty': 38}; by set isogenic 100%, main 96%, new_lines 97%, stress_plate 99%; lowest line CTRL2 89%; main-set plates without both groups after QC: none
+[2027-01-01 10:23:14] GR-P1C-11 PASS: 15194 of 20544 tiles kept (76.2% of tiles in passing fields); 99th percentile of uint8 values in kept tiles DAPI 166, BIII 182, TDP-43 192 (pixels at 255: 0.26% at most); lines without kept tiles: none
+[2027-01-01 10:23:18] Wrote /home/wong/PyTorch_iPSC_MN_ALS/Part1c/Part1c_MN_1_example_fields.svg and .png
+[2027-01-01 10:23:18] Wrote /home/wong/PyTorch_iPSC_MN_ALS/Part1c/Part1c_MN_2_fields_per_line.svg and .png
+[2027-01-01 10:23:19] Wrote /home/wong/PyTorch_iPSC_MN_ALS/Part1c/Part1c_MN_data.xlsx
+[2027-01-01 10:23:19] Done: 1246/1284 fields pass QC, 15194 tiles kept
+[2027-01-01 10:23:19] Memory: peak RAM 1.0 GB in the main process, 0.3 GB in the largest worker process
+[2027-01-01 10:23:19] Guardrails: 10 PASS / 1 WARN / 0 FAIL

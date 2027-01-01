@@ -23,7 +23,7 @@ from openpyxl.styles import Border, Font
 
 BASE = os.environ.get("MN_IDR_BASE",
                       "https://ftp.ebi.ac.uk/pub/databases/IDR/idr0112-verzat-motorneurons/20210526-ftp")
-ROOT = Path(os.environ.get("MN_ROOT", Path.home() / "PyTorch_iPSC_MN_ALS"))
+ROOT = Path(os.environ.get("MN_ROOT", Path(__file__).resolve().parent))
 DATA = ROOT / "data"
 RAW = DATA / "raw"
 OUT = ROOT / "Part1b"

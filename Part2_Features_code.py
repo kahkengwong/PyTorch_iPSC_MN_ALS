@@ -24,16 +24,20 @@ from sklearn.exceptions import ConvergenceWarning
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
-from sklearn.model_selection import LeaveOneGroupOut, StratifiedKFold
+from sklearn.model_selection import LeaveOneGroupOut, StratifiedGroupKFold, StratifiedKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from openpyxl.styles import Border, Font
+try:
+    import resource
+except ImportError:
+    resource = None
 
 # ---- settings ----------------------------------------------------------------
-ROOT = Path(os.environ.get("MN_ROOT", Path.home() / "PyTorch_iPSC_MN_ALS"))
+ROOT = Path(os.environ.get("MN_ROOT", Path(__file__).resolve().parent))
 DATA = ROOT / "data"
 OUT = ROOT / "Part2"
 P1C_XLSX = ROOT / "Part1c" / "Part1c_MN_data.xlsx"
@@ -214,6 +218,25 @@ def random_splits(y, seed=SEED_SPLIT):
     return list(StratifiedKFold(N_FOLDS, shuffle=True, random_state=seed).split(np.zeros(len(y)), y))
 
 
+def well_splits(y, wells, seed=SEED_SPLIT):
+    return list(StratifiedGroupKFold(N_FOLDS, shuffle=True, random_state=seed).split(np.zeros(len(y)), y, wells))
+
+
+def split_overlap(splits, groups):
+    return sum(len(set(groups[tr]) & set(groups[te])) for tr, te in splits)
+
+
+RSS_SCALE = 1e9 if sys.platform == "darwin" else 1e6
+
+
+def peak_memory():
+    if resource is None:
+        return "peak RAM not recorded on this system"
+    self_gb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / RSS_SCALE
+    child_gb = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / RSS_SCALE
+    return f"peak RAM {self_gb:.1f} GB in the main process, {child_gb:.1f} GB in the largest worker process"
+
+
 def donor_splits(groups):
     splits = list(LeaveOneGroupOut().split(np.zeros(len(groups)), groups=groups))
     for tr, te in splits:
@@ -348,13 +371,19 @@ def main():
     main_m = (df["set"] == "main") & (df["condition"] == "untreated") & df["group"].isin(["control", "als"])
     mdf = df[main_m].reset_index(drop=True)
     X, y, g = mdf[FEATS].to_numpy(float), (mdf["group"] == "als").to_numpy(int), mdf["donor"].to_numpy(str)
+    w = (mdf["experiment"].astype(str) + "|" + mdf["plate"].astype(str) + "|" + mdf["well"].astype(str)).to_numpy(str)
     dons = mdf.groupby("donor").agg(group=("group", "first"), n=("group", "size")).reset_index()
     n_c, n_a = int((dons["group"] == "control").sum()), int((dons["group"] == "als").sum())
-    ok = n_c == 3 and n_a == 2 and dons["n"].min() >= 20 and mdf.groupby("donor")["group"].nunique().max() == 1
+    per_well = pd.Series(w).value_counts()
+    mixed_wells = int(pd.DataFrame({"w": w, "d": g}).groupby("w")["d"].nunique().gt(1).sum())
+    ok = (n_c == 3 and n_a == 2 and dons["n"].min() >= 20 and mdf.groupby("donor")["group"].nunique().max() == 1
+          and mixed_wells == 0 and len(per_well) >= 2 * N_FOLDS)
     guard("GR-P2-04", "PASS" if ok else "FAIL",
           f"main set: {len(mdf)} fields ({int(y.sum())} ALS, {int(len(y) - y.sum())} control); donors "
           + ", ".join(f"{r.donor} {r.n}" for r in dons.itertuples())
-          + f"; {n_c} control and {n_a} ALS donors (expected 3 and 2); each donor has one group")
+          + f"; {n_c} control and {n_a} ALS donors (expected 3 and 2); each donor has one group; {len(per_well)} "
+          f"wells with {per_well.min()} to {per_well.max()} fields each (median {per_well.median():.0f}); wells "
+          f"holding more than one donor {mixed_wells} (expected 0)")
 
     # 4. code-level negative control: shuffled labels
     rng_shuf = np.random.default_rng([SEED_CTRL, 2])
@@ -420,6 +449,12 @@ def main():
     s_rand, f_rand = cv_scores(X, y, random_splits(y))
     auc_rand = roc_auc_score(y, s_rand)
     auc_rand_fold = [roc_auc_score(y[f_rand == k], s_rand[f_rand == k]) for k in range(N_FOLDS)]
+    sp_well = well_splits(y, w)
+    if split_overlap(sp_well, w) or any(len(np.unique(y[te])) < 2 for _, te in sp_well):
+        guard("GR-P2-09", "FAIL", f"well split: wells shared between training and test {split_overlap(sp_well, w)}, "
+              f"test folds with one class {sum(len(np.unique(y[te])) < 2 for _, te in sp_well)} (expected 0 and 0)")
+    s_well, f_well = cv_scores(X, y, sp_well)
+    auc_well = roc_auc_score(y, s_well)
     s_don, f_don = cv_scores(X, y, donor_splits(g))
     auc_don = roc_auc_score(y, s_don)
     i_nn = [FEATS.index(c) for c in FEATS if c != "n_nuclei"]
@@ -439,7 +474,8 @@ def main():
     ranked_ok = bool(don_scores["group"].iloc[-n_a:].eq("als").all())
     guard("GR-P2-09", "PASS",
           f"reported: AUC random field split {auc_rand:.3f} (folds {np.mean(auc_rand_fold):.3f} +/- "
-          f"{np.std(auc_rand_fold):.3f}); donor split {auc_don:.3f} (exact permutation p = {p_perm:.2f} over "
+          f"{np.std(auc_rand_fold):.3f}); random well split {auc_well:.3f} (no well in both training and test); "
+          f"donor split {auc_don:.3f} (exact permutation p = {p_perm:.2f} over "
           f"{len(perm)} donor labelings; smallest possible {1 / len(perm):.2f}); donor split without nuclei count "
           f"{auc_nocount:.3f}; both ALS donors rank above all controls by mean held-out score: {ranked_ok}")
     neg = perm[perm["kind"] == "mixed (negative control)"]["auc_donor_split"]
@@ -507,7 +543,8 @@ def main():
     save_fig(fig, "Part2_MN_1_features")
 
     # 10. Figure 2: classifier results
-    rows = [("Random field split (5-fold)", auc_rand, "main"), ("Donor split (leave one donor out)", auc_don, "main"),
+    rows = [("Random field split (5-fold)", auc_rand, "main"), ("Random well split (5-fold)", auc_well, "main"),
+            ("Donor split (leave one donor out)", auc_don, "main"),
             ("Donor split, without nuclei count", auc_nocount, "main"),
             ("Osmotic stress vs untreated, within held-out donors", auc_st_within, "ctrl"),
             ("Planted signal, shuffled background, donor split", auc_clean, "ctrl"),
@@ -559,6 +596,8 @@ def main():
     # 11. Excel
     cv = pd.DataFrame([
         {"analysis": "random field split", "fields": len(y), "auc": auc_rand, "note": f"{N_FOLDS}-fold, stratified"},
+        {"analysis": "random well split", "fields": len(y), "auc": auc_well,
+         "note": f"{N_FOLDS}-fold, stratified, grouped by well ({len(per_well)} wells)"},
         {"analysis": "donor split", "fields": len(y), "auc": auc_don, "note": f"permutation p {p_perm:.2f}"},
         {"analysis": "donor split without nuclei count", "fields": len(y), "auc": auc_nocount, "note": ""},
         {"analysis": "positive control: osmotic stress, mean within held-out donors", "fields": len(ys),
@@ -577,18 +616,20 @@ def main():
         {"analysis": "new lines on P28: CTRL6 vs MUT5 and MUT6", "fields": int(newm.sum()), "auc": auc_new,
          "note": "model trained on all main fields"}])
     scores = mdf[["field_index", "field_id", "plate", "cell_line", "donor", "group"]].assign(
-        score_random_split=s_rand, fold_random=f_rand, score_donor_split=s_don, fold_donor=f_don,
+        well_id=w, score_random_split=s_rand, fold_random=f_rand, score_well_split=s_well, fold_well=f_well,
+        score_donor_split=s_don, fold_donor=f_don,
         score_donor_split_no_count=s_nocount)
     info = pd.DataFrame({"feature": FEATS, "definition": [FEATURES[c] for c in FEATS],
                          "field_auc_main_set": [uni[c] for c in FEATS],
                          "in_positive_control": [c in FEATS_NO_BIII for c in FEATS]})
     keep_cols = ["field_index", "field_id", "set", "plate", "well", "cell_line", "donor", "group", "condition",
                  "has_biii"] + FEATS
-    summary = pd.DataFrame({"item": ["fields_with_features", "main_set_fields", "auc_random_split", "auc_donor_split",
+    summary = pd.DataFrame({"item": ["fields_with_features", "main_set_fields", "auc_random_split", "auc_well_split",
+                                     "auc_donor_split",
                                      "permutation_p", "auc_donor_split_no_count", "auc_positive_control_within",
                                      "auc_planted_clean", "auc_planted_real", "auc_shuffled", "negative_groupings_mean", "isogenic_reading",
                                      "auc_new_lines"],
-                            "value": [len(df), len(mdf), auc_rand, auc_don, p_perm, auc_nocount, auc_st_within,
+                            "value": [len(df), len(mdf), auc_rand, auc_well, auc_don, p_perm, auc_nocount, auc_st_within,
                                       auc_clean, auc_pl,
                                       auc_shuf, neg_mean, "as expected" if iso_ok else (
                                           "not available" if iso_msg.startswith("no ") else "not as expected"),
@@ -602,6 +643,7 @@ def main():
                       "Fig1_data": pd.DataFrame(f1), "Fig2A_data": pd.DataFrame(rows, columns=["row", "auc", "kind"]),
                       "Fig2B_data": full_coef, "Fig2C_data": pd.DataFrame(f2c)})
     log(f"Wrote {XLSX}")
+    log(f"Memory: {peak_memory()}")
     n = {s: sum(1 for gg in LEDGER if gg[1] == s) for s in ("PASS", "WARN", "FAIL")}
     log(f"Guardrails: {n['PASS']} PASS / {n['WARN']} WARN / {n['FAIL']} FAIL")
 

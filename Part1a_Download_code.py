@@ -26,7 +26,7 @@ import requests
 URL = os.environ.get("MN_URL", "https://zenodo.org/records/4664177/files/fluoMNs_subset.zip?download=1")
 ANNOT_URL = os.environ.get("MN_ANNOT_URL",
                            "https://zenodo.org/records/4664177/files/annotations_fluoMNs_subset.csv?download=1")
-ROOT = Path(os.environ.get("MN_ROOT", Path.home() / "PyTorch_iPSC_MN_ALS"))
+ROOT = Path(os.environ.get("MN_ROOT", Path(__file__).resolve().parent))
 DATA = ROOT / "data"
 RAW = DATA / "raw"
 OUT = ROOT / "Part1a"

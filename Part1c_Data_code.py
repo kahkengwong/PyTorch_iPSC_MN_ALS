@@ -26,9 +26,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from openpyxl.styles import Border, Font
+try:
+    import resource
+except ImportError:
+    resource = None
 
 # ---- settings ----------------------------------------------------------------
-ROOT = Path(os.environ.get("MN_ROOT", Path.home() / "PyTorch_iPSC_MN_ALS"))
+ROOT = Path(os.environ.get("MN_ROOT", Path(__file__).resolve().parent))
 DATA = ROOT / "data"
 RAW = DATA / "raw"
 OUT = ROOT / "Part1c"
@@ -247,6 +251,17 @@ def line_label(line, r):
     if r["group"] == "isogenic":
         return f"{line} ({r['donor']}, {base} corrected)"
     return f"{line} ({r['donor']}, {base})"
+
+
+RSS_SCALE = 1e9 if sys.platform == "darwin" else 1e6
+
+
+def peak_memory():
+    if resource is None:
+        return "peak RAM not recorded on this system"
+    self_gb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / RSS_SCALE
+    child_gb = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / RSS_SCALE
+    return f"peak RAM {self_gb:.1f} GB in the main process, {child_gb:.1f} GB in the largest worker process"
 
 
 # ---- main ----------------------------------------------------------------------
@@ -654,6 +669,7 @@ def main():
         "Fig2_data": cnt.merge(tot[["group", "donor"]].reset_index(), on="cell_line")})
     log(f"Wrote {XLSX}")
     log(f"Done: {int(z['qc_pass'].sum())}/{len(z)} fields pass QC, {n_kept} tiles kept")
+    log(f"Memory: {peak_memory()}")
     n = {s: sum(1 for g in LEDGER if g[1] == s) for s in ("PASS", "WARN", "FAIL")}
     log(f"Guardrails: {n['PASS']} PASS / {n['WARN']} WARN / {n['FAIL']} FAIL")
 

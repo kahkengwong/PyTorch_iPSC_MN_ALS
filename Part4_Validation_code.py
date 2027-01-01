@@ -26,9 +26,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from openpyxl.styles import Border, Font
+try:
+    import resource
+except ImportError:
+    resource = None
 
 # ---- settings ----------------------------------------------------------------
-ROOT = Path(os.environ.get("MN_ROOT", Path.home() / "PyTorch_iPSC_MN_ALS"))
+ROOT = Path(os.environ.get("MN_ROOT", Path(__file__).resolve().parent))
 DATA = ROOT / "data"
 OUT = ROOT / "Part4"
 P1C_XLSX = ROOT / "Part1c" / "Part1c_MN_data.xlsx"
@@ -198,6 +202,15 @@ def dot_rows(ax, table, col, lines, title, xlabel):
     ax.set_xlabel(xlabel)
     ax.spines[["top", "right"]].set_visible(False)
     ax.set_title(title, loc="left", fontsize=10)
+
+
+RSS_SCALE = 1e9 if sys.platform == "darwin" else 1e6
+
+
+def peak_memory():
+    if resource is None:
+        return "peak RAM not recorded on this system"
+    return f"peak RAM {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / RSS_SCALE:.1f} GB"
 
 
 # ---- main ----------------------------------------------------------------------
@@ -553,6 +566,7 @@ def main():
                       "Fig1D_data": cc[["method", "donor", "spearman_rho", "null_2.5", "null_97.5", "planted_rho"]],
                       "Fig2_data": pd.DataFrame(fig_rows)})
     log(f"Wrote {XLSX}")
+    log(f"Memory: {peak_memory()}")
     n = {s: sum(1 for gg in LEDGER if gg[1] == s) for s in ("PASS", "WARN", "FAIL")}
     log(f"Guardrails: {n['PASS']} PASS / {n['WARN']} WARN / {n['FAIL']} FAIL")
 

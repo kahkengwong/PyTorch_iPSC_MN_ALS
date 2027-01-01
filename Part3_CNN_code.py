@@ -30,7 +30,7 @@ from sklearn.exceptions import ConvergenceWarning
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
-from sklearn.model_selection import LeaveOneGroupOut, StratifiedKFold
+from sklearn.model_selection import LeaveOneGroupOut, StratifiedGroupKFold, StratifiedKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 import matplotlib
@@ -38,9 +38,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 from openpyxl.styles import Border, Font
+try:
+    import resource
+except ImportError:
+    resource = None
 
 # ---- settings ----------------------------------------------------------------
-ROOT = Path(os.environ.get("MN_ROOT", Path.home() / "PyTorch_iPSC_MN_ALS"))
+ROOT = Path(os.environ.get("MN_ROOT", Path(__file__).resolve().parent))
 DATA = ROOT / "data"
 OUT = ROOT / "Part3"
 P1C_XLSX = ROOT / "Part1c" / "Part1c_MN_data.xlsx"
@@ -64,13 +68,15 @@ N_CHECK = 48
 C_REG = 1.0
 N_FOLDS = 5
 SEED_SPLIT, SEED_CNN, SEED_CTRL = 735921, 482617, 908213
+SEEDS_EXTRA = (381998, 681940)
 NEG_MAX = 0.65
 PRESPEC = {"EPOCHS": 8, "BATCH": 128, "IMG_SIZE": 224, "PRETRAINED": True, "PLANT_SIGMA": 2.0}
 IMAGENET_MEAN, IMAGENET_STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
 CHANNELS = ["DAPI", "BIII", "TDP-43"]
 COL = {"control": "#2166AC", "als": "#7B3294", "isogenic": "#E08214", "main": "#4D4D4D", "ctrl": "#969696",
-       "tile": "#B2182B", "field": "#EF8A62", "donor": "#4D4D4D"}
-SPLIT_NAME = {"tile": "Random tile split", "field": "Random field split", "donor": "Donor split"}
+       "tile": "#B2182B", "field": "#EF8A62", "well": "#878787", "donor": "#4D4D4D"}
+SPLIT_NAME = {"tile": "Random tile split", "field": "Random field split", "well": "Random well split",
+              "donor": "Donor split"}
 
 LEDGER = []
 LOGF = None
@@ -205,11 +211,15 @@ def build_base():
     return state, fz.to(DEV, memory_format=torch.channels_last).eval()
 
 
-def new_model():
+def new_model(seed=SEED_CNN):
     m = resnet18(weights=None)
     m.avgpool = GlobalMean()
     m.fc = nn.Linear(512, 1)
     m.load_state_dict(BASE)
+    if seed != SEED_CNN:
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(seed)
+            m.fc.reset_parameters()
     return m.to(DEV, memory_format=torch.channels_last)
 
 
@@ -280,14 +290,14 @@ def predict(model, rows, plant=None):
     return o[:, 0] if o.ndim == 2 and o.shape[1] == 1 else o
 
 
-def run_fit(name, tr_rows, y_tr, te_rows=None, extra=None, plant=None, monitor=False):
+def run_fit(name, tr_rows, y_tr, te_rows=None, extra=None, plant=None, monitor=False, seed=SEED_CNN):
     t0 = last = time.time()
     tr_rows = torch.tensor(np.asarray(tr_rows, np.int64))
     y_tr = np.asarray(y_tr, np.int64)
     n, pos = len(y_tr), int(y_tr.sum())
     if pos == 0 or pos == n:
         raise ValueError(f"{name}: training labels contain one class only")
-    model = new_model()
+    model = new_model(seed)
     head = list(model.fc.parameters())
     hid = {id(p) for p in head}
     opt = torch.optim.AdamW([{"params": [p for p in model.parameters() if id(p) not in hid], "lr": LR_BACKBONE},
@@ -296,7 +306,7 @@ def run_fit(name, tr_rows, y_tr, te_rows=None, extra=None, plant=None, monitor=F
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=EPOCHS * nb)
     w_pos, w_neg = n / (2 * pos), n / (2 * (n - pos))
     yt = torch.tensor(y_tr, dtype=torch.float32)
-    gen = torch.Generator().manual_seed(SEED_CNN)
+    gen = torch.Generator().manual_seed(seed)
     losses, mon = [], []
     for ep in range(EPOCHS):
         model.train()
@@ -338,7 +348,7 @@ def run_fit(name, tr_rows, y_tr, te_rows=None, extra=None, plant=None, monitor=F
     return res
 
 
-def cnn_cv(name, rows, y, fold, plant=None, monitor=False, extra=None):
+def cnn_cv(name, rows, y, fold, plant=None, monitor=False, extra=None, seed=SEED_CNN):
     rows, y, fold = np.asarray(rows), np.asarray(y), np.asarray(fold)
     logit = np.full(len(rows), np.nan)
     mon = np.full((EPOCHS, len(rows)), np.nan) if monitor else None
@@ -346,7 +356,7 @@ def cnn_cv(name, rows, y, fold, plant=None, monitor=False, extra=None):
     for k in np.unique(fold):
         te = fold == k
         ex = extra(k) if extra else None
-        res = run_fit(f"{name} | fold {k}", rows[~te], y[~te], rows[te], ex, plant, monitor)
+        res = run_fit(f"{name} | fold {k}", rows[~te], y[~te], rows[te], ex, plant, monitor, seed)
         logit[te] = res["test"]
         if monitor:
             mon[:, te] = np.vstack(res["monitor"])
@@ -396,6 +406,26 @@ def cv_scores(X, y, splits):
 
 def random_splits(y, seed=SEED_SPLIT):
     return list(StratifiedKFold(N_FOLDS, shuffle=True, random_state=seed).split(np.zeros(len(y)), y))
+
+
+def well_splits(y, wells, seed=SEED_SPLIT):
+    return list(StratifiedGroupKFold(N_FOLDS, shuffle=True, random_state=seed).split(np.zeros(len(y)), y, wells))
+
+
+def split_overlap(splits, groups):
+    return sum(len(set(groups[tr]) & set(groups[te])) for tr, te in splits)
+
+
+RSS_SCALE = 1e9 if sys.platform == "darwin" else 1e6
+
+
+def peak_memory():
+    msg = (f"peak RAM {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / RSS_SCALE:.1f} GB" if resource
+           else "peak RAM not recorded on this system")
+    if DEV.type == "cuda":
+        msg += (f"; peak GPU memory {torch.cuda.max_memory_allocated(0) / 1e9:.1f} GB allocated, "
+                f"{torch.cuda.max_memory_reserved(0) / 1e9:.1f} GB reserved")
+    return msg
 
 
 def donor_splits(groups):
@@ -584,6 +614,14 @@ def main():
     g = mdf["donor"].to_numpy(str)
     fr = mdf["fold_random"].to_numpy(int)
     fr_re = fold_vector(random_splits(y), len(y))
+    if not {"well_id", "fold_well"} <= set(mdf.columns):
+        guard("GR-P3-05", "FAIL", "the Part2 workbook has no well split (columns well_id and fold_well); rerun "
+              "Part2_Features_code.py")
+    w = mdf["well_id"].to_numpy(str)
+    fw = mdf["fold_well"].to_numpy(int)
+    sp_well = well_splits(y, w)
+    fw_re = fold_vector(sp_well, len(y))
+    well_ok = np.array_equal(fw, fw_re) and split_overlap(sp_well, w) == 0
     dons = mdf.groupby("donor").agg(group=("group", "first"), n=("group", "size")).reset_index()
     ctrl_d = sorted(dons.loc[dons["group"] == "control", "donor"])
     als_d = sorted(dons.loc[dons["group"] == "als", "donor"])
@@ -600,11 +638,12 @@ def main():
     st_dons = st_t.groupby("donor")["condition"].nunique()
     st_ok = len(st_t) > 0 and len(np.unique(st_y)) == 2 and int((st_dons == 2).sum()) >= 3
     ok = (len(ctrl_d) == 3 and len(als_d) == 2 and mdf.groupby("donor")["group"].nunique().max() == 1
-          and np.array_equal(fr, fr_re) and st_ok)
+          and np.array_equal(fr, fr_re) and well_ok and st_ok)
     guard("GR-P3-05", "PASS" if ok else "FAIL",
           f"main set {len(mdf)} fields ({int(y.sum())} ALS, {int(len(y) - y.sum())} control), {len(mt)} tiles; "
           f"{len(ctrl_d)} control and {len(als_d)} ALS donors (expected 3 and 2); random field folds read from Part2 "
-          f"equal the folds recomputed with seed {SEED_SPLIT}: {np.array_equal(fr, fr_re)}; stress plate P03 "
+          f"equal the folds recomputed with seed {SEED_SPLIT}: {np.array_equal(fr, fr_re)}; random well folds "
+          f"({len(np.unique(w))} wells) likewise, with no well in both training and test: {well_ok}; stress plate P03 "
           f"{len(sdf)} fields, {len(st_t)} tiles, donors with both conditions {int((st_dons == 2).sum())} "
           f"(positive control {'runs' if st_ok else 'cannot run'})")
 
@@ -624,6 +663,9 @@ def main():
     Xp, yp, gp, fp = E[mdf["field_index"].to_numpy()][has], y[has], g[has], fr[has]
     s_pr, _ = cv_scores(Xp, yp, [(np.flatnonzero(fp != k), np.flatnonzero(fp == k)) for k in range(N_FOLDS)])
     auc_pr_rand = roc_auc_score(yp, s_pr)
+    fwp = fw[has]
+    s_pw, _ = cv_scores(Xp, yp, [(np.flatnonzero(fwp != k), np.flatnonzero(fwp == k)) for k in range(N_FOLDS)])
+    auc_pr_well = roc_auc_score(yp, s_pw)
     s_pd, _ = cv_scores(Xp, yp, donor_splits(gp))
     auc_pr_don = roc_auc_score(yp, s_pd)
     perm_pr = {}
@@ -640,14 +682,16 @@ def main():
     pr_ok = (auc_pr_st >= 0.8) and np.mean(neg_pr) <= NEG_MAX
     guard("GR-P3-06", "PASS" if pr_ok else "WARN",
           f"linear probe (logistic regression on frozen ImageNet ResNet18 features, field means of tile features): "
-          f"AUC random field split {auc_pr_rand:.3f}, donor split {auc_pr_don:.3f} (exact permutation p = {p_pr:.2f} "
+          f"AUC random field split {auc_pr_rand:.3f}, random well split {auc_pr_well:.3f}, donor split "
+          f"{auc_pr_don:.3f} (exact permutation p = {p_pr:.2f} "
           f"over {len(perm_pr)} donor labelings); arbitrary donor groupings mean {np.mean(neg_pr):.3f} (expected at "
           f"most {NEG_MAX}); stress positive control mean AUC within held-out donors {auc_pr_st:.3f} (expected at "
           f"least 0.80); {int(has.sum())} main fields")
 
     # planned CNN fits (for the time estimate)
     n_st = int(st_t["donor"].nunique()) if st_ok else 0
-    PLAN["total"] = N_FOLDS * 2 + n_st + len(don_list) + N_FOLDS * 2 + len(don_list) * len(perm_pr) + 1
+    PLAN["total"] = (N_FOLDS * 2 + n_st + len(don_list) + N_FOLDS * 3 + len(don_list) * len(perm_pr)
+                     + len(don_list) * len(SEEDS_EXTRA) + 1)
     PLAN["t0"] = time.time()
     log(f"CNN: {PLAN['total']} fits planned, {EPOCHS} epochs each, on {DEV.type}")
 
@@ -695,7 +739,7 @@ def main():
     p16 = kt[(kt["plate"] == "P16") & (kt["condition"] == "untreated") & kt["has_biii"]]
     f_tile = fold_vector(random_splits(m_y), len(m_y))
     main = {}
-    for key, fold in (("tile", f_tile), ("field", fr[m_fpos]), ("donor", m_g)):
+    for key, fold in (("tile", f_tile), ("field", fr[m_fpos]), ("well", fw[m_fpos]), ("donor", m_g)):
         extra = None
         if key == "donor" and len(iso_donor) == 1 and len(p16):
             extra = (lambda k: {"p16": p16["row"].to_numpy()} if k == iso_donor[0] else None)
@@ -718,15 +762,22 @@ def main():
                      "auc_probe": perm_pr[pos]})
     perm = pd.DataFrame(perm)
     p_cnn = float((perm["auc_cnn"] >= main["donor"]["auc"] - 1e-12).mean())
+    seed_auc = {}
+    for s in SEEDS_EXTRA:
+        lg, _, _ = attempt("GR-P3-10", cnn_cv, f"donor split (true labels), seed {s}", m_rows, m_y, m_g, seed=s)
+        seed_auc[s] = field_auc(y, field_mean(m_field, lg, mdf["field_index"]))[0]
     don_scores = pd.DataFrame({"donor": g, "group": mdf["group"], "score": main["donor"]["field"]}).dropna().groupby(
         ["donor", "group"])["score"].agg(["mean", "size"]).reset_index().sort_values("mean")
     ranked_ok = bool(don_scores["group"].iloc[-len(als_d):].eq("als").all())
     guard("GR-P3-10", "PASS",
           f"reported (fine-tuned ResNet18, field AUC from mean tile logits; tile AUC in brackets): random tile split "
           f"{main['tile']['auc']:.3f} ({main['tile']['tile_auc']:.3f}); random field split {main['field']['auc']:.3f} "
-          f"({main['field']['tile_auc']:.3f}); donor split {main['donor']['auc']:.3f} ({main['donor']['tile_auc']:.3f}; "
+          f"({main['field']['tile_auc']:.3f}); random well split {main['well']['auc']:.3f} "
+          f"({main['well']['tile_auc']:.3f}); donor split {main['donor']['auc']:.3f} ({main['donor']['tile_auc']:.3f}; "
           f"exact permutation p = {p_cnn:.2f} over {len(perm)} donor labelings, smallest possible "
-          f"{1 / len(perm):.2f}); both ALS donors rank above all controls by mean held-out score: {ranked_ok}")
+          f"{1 / len(perm):.2f}); donor split with further training seeds "
+          + ", ".join(f"{s} {v:.3f}" for s, v in seed_auc.items())
+          + f"; both ALS donors rank above all controls by mean held-out score: {ranked_ok}")
     neg = perm.loc[perm["kind"] == "mixed (negative control)", "auc_cnn"]
     guard("GR-P3-11", "PASS" if neg.mean() <= NEG_MAX else "WARN",
           f"negative control (arbitrary donor groupings, each with one control and one ALS donor): mean donor-split "
@@ -802,7 +853,7 @@ def main():
     fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.4), layout="constrained")
     ep = pd.DataFrame(EPOCH_ROWS)
     f1a, f1b = [], []
-    for key in ("tile", "field", "donor"):
+    for key in ("tile", "field", "well", "donor"):
         tag = f"{SPLIT_NAME[key].lower()} (true labels) | fold "
         sub = ep[ep["fit"].str.startswith(tag)]
         for j, (fit_name, d) in enumerate(sub.groupby("fit", sort=False)):
@@ -840,12 +891,16 @@ def main():
 
     # 14. Figure 2: methods compared, CNN controls, isogenic line
     rows_a = [("Handcrafted features + LR, random field split", p2cv.get("random field split", np.nan), COL["field"]),
+              ("Handcrafted features + LR, random well split", p2cv.get("random well split", np.nan), COL["well"]),
               ("Handcrafted features + LR, donor split", p2cv.get("donor split", np.nan), COL["donor"]),
               ("Frozen ResNet18 features + LR, random field split", auc_pr_rand, COL["field"]),
+              ("Frozen ResNet18 features + LR, random well split", auc_pr_well, COL["well"]),
               ("Frozen ResNet18 features + LR, donor split", auc_pr_don, COL["donor"]),
               ("Fine-tuned ResNet18, random tile split", main["tile"]["auc"], COL["tile"]),
               ("Fine-tuned ResNet18, random field split", main["field"]["auc"], COL["field"]),
+              ("Fine-tuned ResNet18, random well split", main["well"]["auc"], COL["well"]),
               ("Fine-tuned ResNet18, donor split", main["donor"]["auc"], COL["donor"])]
+    rows_a += [(f"Fine-tuned ResNet18, donor split, seed {s}", v, COL["donor"]) for s, v in seed_auc.items()]
     rows_b = [("Osmotic stress vs untreated, within held-out donors", auc_st, COL["ctrl"]),
               ("Planted DAPI blur, shuffled labels, random field split", auc_pc, COL["ctrl"]),
               (f"Planted DAPI blur in {' and '.join(pl_group)}, donor split", auc_pdn, COL["ctrl"]),
@@ -867,7 +922,8 @@ def main():
     a3.spines[["top", "right"]].set_visible(False)
     a3.set_title(f"C. Plate P16, CNN trained without {iso_donor[0] if len(iso_donor) else 'n/a'}", loc="left",
                  fontsize=10)
-    fig.text(0.01, -0.05, "A: LR, logistic regression; handcrafted values from Part2. C: the parent lines and the "
+    fig.text(0.01, -0.05, f"A: LR, logistic regression; handcrafted values from Part2; the last rows repeat the CNN "
+             f"donor split with two further training seeds (main seed {SEED_CNN}). C: the parent lines and the "
              "isogenic line are scored by a model that never saw their donor; the other lines were training donors.",
              fontsize=8)
     save_fig(fig, "Part3_MN_2_comparison")
@@ -878,10 +934,17 @@ def main():
          "field_auc": main["tile"]["auc"], "tile_auc": main["tile"]["tile_auc"], "note": "tiles of one field in both"},
         {"analysis": "CNN random field split", "fields": int(np.isfinite(main["field"]["field"]).sum()),
          "field_auc": main["field"]["auc"], "tile_auc": main["field"]["tile_auc"], "note": "Part2 folds"},
+        {"analysis": "CNN random well split", "fields": int(np.isfinite(main["well"]["field"]).sum()),
+         "field_auc": main["well"]["auc"], "tile_auc": main["well"]["tile_auc"], "note": "Part2 well folds"},
         {"analysis": "CNN donor split", "fields": int(np.isfinite(main["donor"]["field"]).sum()),
-         "field_auc": main["donor"]["auc"], "tile_auc": main["donor"]["tile_auc"], "note": f"permutation p {p_cnn:.2f}"},
+         "field_auc": main["donor"]["auc"], "tile_auc": main["donor"]["tile_auc"], "note": f"permutation p {p_cnn:.2f}"}]
+        + [{"analysis": f"CNN donor split, training seed {s}", "fields": int(np.isfinite(main["donor"]["field"]).sum()),
+            "field_auc": v, "tile_auc": np.nan, "note": f"repeat of the donor split (main seed {SEED_CNN})"}
+           for s, v in seed_auc.items()] + [
         {"analysis": "probe random field split", "fields": len(yp), "field_auc": auc_pr_rand, "tile_auc": np.nan,
          "note": "frozen ImageNet features, Part2 folds"},
+        {"analysis": "probe random well split", "fields": len(yp), "field_auc": auc_pr_well, "tile_auc": np.nan,
+         "note": "frozen ImageNet features, Part2 well folds"},
         {"analysis": "probe donor split", "fields": len(yp), "field_auc": auc_pr_don, "tile_auc": np.nan,
          "note": f"permutation p {p_pr:.2f}"},
         {"analysis": "probe positive control: osmotic stress, mean within held-out donors", "fields": len(sdf),
@@ -900,32 +963,39 @@ def main():
          "tile_auc": np.nan, "note": f"{len(neg)} groupings"},
         {"analysis": "CNN new lines on P28: CTRL6 vs MUT5 and MUT6", "fields": int(new_tab["size"].sum())
          if len(new_tab) else 0, "field_auc": auc_new, "tile_auc": np.nan, "note": "CNN trained on all main tiles"}])
-    scores = mdf[["field_index", "field_id", "plate", "cell_line", "donor", "group", "fold_random"]].assign(
+    scores = mdf[["field_index", "field_id", "plate", "cell_line", "donor", "group", "well_id", "fold_random",
+                  "fold_well"]].assign(
         n_tiles=cnt[mdf["field_index"]], cnn_tile_split=main["tile"]["field"], cnn_field_split=main["field"]["field"],
-        cnn_donor_split=main["donor"]["field"], label_shuffled=y_shuf, cnn_shuffled=s_sh)
+        cnn_well_split=main["well"]["field"], cnn_donor_split=main["donor"]["field"], label_shuffled=y_shuf,
+        cnn_shuffled=s_sh)
     pr_tab = pd.DataFrame({"field_index": mdf["field_index"].to_numpy()[has], "probe_field_split": s_pr,
-                           "probe_donor_split": s_pd})
+                           "probe_well_split": s_pw, "probe_donor_split": s_pd})
     scores = scores.merge(pr_tab, on="field_index", how="left", validate="one_to_one")
     tiles_out = mt[["tile_index", "field_index", "ty", "tx", "plate", "cell_line", "donor", "group"]].assign(
         logit_tile_split=main["tile"]["logit"], fold_tile=f_tile, logit_field_split=main["field"]["logit"],
-        logit_donor_split=main["donor"]["logit"])
+        logit_well_split=main["well"]["logit"], logit_donor_split=main["donor"]["logit"])
     stress_out = sdf[["field_index", "field_id", "cell_line", "donor", "condition"]].assign(
         n_tiles=cnt[sdf["field_index"]], cnn_score=s_st)
     summary = pd.DataFrame({"item": [
         "main_fields", "main_tiles", "fields_without_tiles", "cnn_auc_tile_split", "cnn_auc_field_split",
-        "cnn_auc_donor_split", "cnn_permutation_p", "probe_auc_field_split", "probe_auc_donor_split",
-        "probe_permutation_p", "handcrafted_auc_field_split", "handcrafted_auc_donor_split",
+        "cnn_auc_well_split", "cnn_auc_donor_split", "cnn_permutation_p"]
+        + [f"cnn_auc_donor_split_seed_{s}" for s in seed_auc] + [
+        "probe_auc_field_split", "probe_auc_well_split", "probe_auc_donor_split",
+        "probe_permutation_p", "handcrafted_auc_field_split", "handcrafted_auc_well_split",
+        "handcrafted_auc_donor_split",
         "cnn_positive_control_within", "cnn_planted_code_check", "cnn_planted_two_donors", "cnn_shuffled",
         "cnn_negative_groupings_mean", "isogenic_reading", "cnn_auc_new_lines", "device", "fits", "minutes"],
-        "value": [len(mdf), len(mt), len(no_tiles), main["tile"]["auc"], main["field"]["auc"], main["donor"]["auc"],
-                  p_cnn, auc_pr_rand, auc_pr_don, p_pr, p2cv.get("random field split", np.nan),
-                  p2cv.get("donor split", np.nan), auc_st, auc_pc, auc_pdn, auc_sh, float(neg.mean()),
+        "value": [len(mdf), len(mt), len(no_tiles), main["tile"]["auc"], main["field"]["auc"], main["well"]["auc"],
+                  main["donor"]["auc"], p_cnn] + list(seed_auc.values()) + [
+                  auc_pr_rand, auc_pr_well, auc_pr_don, p_pr, p2cv.get("random field split", np.nan),
+                  p2cv.get("random well split", np.nan), p2cv.get("donor split", np.nan), auc_st, auc_pc, auc_pdn, auc_sh, float(neg.mean()),
                   "as expected" if iso_ok else ("not available" if iso_msg.startswith("no ") else "not as expected"),
                   auc_new, dev_msg, len(fits), round(fits["seconds"].sum() / 60, 1)]})
     sett = pd.DataFrame({"setting": list(settings) + ["LR_BACKBONE", "LR_HEAD", "WEIGHT_DECAY", "EVAL_BATCH",
-                                                      "SEED_SPLIT", "SEED_CNN", "SEED_CTRL", "torch", "torchvision"],
+                                                      "SEED_SPLIT", "SEED_CNN", "SEEDS_EXTRA", "SEED_CTRL", "torch",
+                                                      "torchvision"],
                          "value": [str(v) for v in settings.values()] + [str(v) for v in (
-                             LR_BACKBONE, LR_HEAD, WEIGHT_DECAY, EVAL_BATCH, SEED_SPLIT, SEED_CNN, SEED_CTRL,
+                             LR_BACKBONE, LR_HEAD, WEIGHT_DECAY, EVAL_BATCH, SEED_SPLIT, SEED_CNN, SEEDS_EXTRA, SEED_CTRL,
                              torch.__version__, torchvision.__version__)]})
     write_xlsx(XLSX, {"Summary": summary, "Settings": sett, "CV_results": cv, "Scores_main": scores,
                       "Tiles_main": tiles_out, "Permutation": perm, "Donor_scores": don_scores,
@@ -936,6 +1006,7 @@ def main():
                       "Fig2B_data": pd.DataFrame([r[:2] for r in rows_b], columns=["row", "field_auc"]),
                       "Fig2C_data": pd.DataFrame(f2c)})
     log(f"Wrote {XLSX}")
+    log(f"Memory: {peak_memory()}")
     n = {s: sum(1 for gg in LEDGER if gg[1] == s) for s in ("PASS", "WARN", "FAIL")}
     log(f"Guardrails: {n['PASS']} PASS / {n['WARN']} WARN / {n['FAIL']} FAIL")
 
