@@ -1,0 +1,2 @@
+GR-P1B-07	PASS	1264/1264 selected files present and readable as 1080x1080 uint16
+SUMMARY	1 PASS / 0 WARN / 0 FAIL

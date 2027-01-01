@@ -1,0 +1,8 @@
+GR-P1A-01	PASS	17680 image files in the zip index (13 Mac system files ignored)
+GR-P1A-02	PASS	100.0% of names match RRRCCC-F-TTTxxxyyy.tif (well row and column, field, then three 3-digit codes)
+GR-P1A-03	PASS	980 fields in the annotation table
+GR-P1A-04	PASS	100.0% of files map to a screen and plate named in the annotation table
+GR-P1A-05	PASS	order of the last two codes: plane then channel (fits 100.0% vs 49.0% of fields by the number of planes and channels in the table)
+GR-P1A-06	PASS	100.0% of fields have channels x planes files (980 of 980 fields found)
+GR-P1A-07	PASS	selected 5880 files from 980 fields (8.19 GB, 34% of the zip)
+SUMMARY	7 PASS / 0 WARN / 0 FAIL

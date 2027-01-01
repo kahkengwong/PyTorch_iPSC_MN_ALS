@@ -1,0 +1,7 @@
+GR-P1B-01	PASS	30 target wells in the IDR annotation P03: 28, P16: 2; target line and treatment pairs without wells: none; wells with IDR QC comments left out: 0
+GR-P1B-02	PASS	the IDR channel order equals the Zenodo channel_1..4 order in 86/86 wells of the Zenodo plates; the same IDR order is used for the extra wells
+GR-P1B-03	PASS	14976 image files listed in 2 plate folders
+GR-P1B-04	PASS	100.0% of names match RRRCCC-F-TTTPPPCCC.tif; time point codes [1]
+GR-P1B-05	PASS	target wells found in the listings: {'P03': 28, 'P16': 2} of {'P03': 28, 'P16': 2}; fields per well 10-12; planes per field [4]; 100.0% of 304 fields have every channel and plane
+GR-P1B-06	PASS	selected 1264 files from 304 fields (about 2.95 GB); 1264/1264 are in the folder listings; per set: isogenic 24 fields, stress_plate 280 fields
+SUMMARY	6 PASS / 0 WARN / 0 FAIL

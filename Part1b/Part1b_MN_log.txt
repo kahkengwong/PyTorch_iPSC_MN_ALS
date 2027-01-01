@@ -1,0 +1,196 @@
+[2027-01-01 04:04:13] P16: 2 target wells; line and treatment pairs without wells: none
+[2027-01-01 04:04:13] P03: 28 target wells; line and treatment pairs without wells: none
+[2027-01-01 04:04:13] GR-P1B-01 PASS: 30 target wells in the IDR annotation P03: 28, P16: 2; target line and treatment pairs without wells: none; wells with IDR QC comments left out: 0
+[2027-01-01 04:04:13] GR-P1B-02 PASS: the IDR channel order equals the Zenodo channel_1..4 order in 86/86 wells of the Zenodo plates; the same IDR order is used for the extra wells
+[2027-01-01 04:04:28] Listing screenB/P3: 5760 image files
+[2027-01-01 04:04:47] Listing screenF/P16: 9216 image files
+[2027-01-01 04:04:47] GR-P1B-03 PASS: 14976 image files listed in 2 plate folders
+[2027-01-01 04:04:47] GR-P1B-04 PASS: 100.0% of names match RRRCCC-F-TTTPPPCCC.tif; time point codes [1]
+[2027-01-01 04:04:47] GR-P1B-05 PASS: target wells found in the listings: {'P03': 28, 'P16': 2} of {'P03': 28, 'P16': 2}; fields per well 10-12; planes per field [4]; 100.0% of 304 fields have every channel and plane
+[2027-01-01 04:04:47] GR-P1B-06 PASS: selected 1264 files from 304 fields (about 2.95 GB); 1264/1264 are in the folder listings; per set: isogenic 24 fields, stress_plate 280 fields
+[2027-01-01 04:04:47] Estimated download time at 0.3 MB/s: 2.7 h
+[2027-01-01 04:04:47] Estimated download time at 1.0 MB/s: 0.8 h
+[2027-01-01 04:04:47] Wrote /home/wong/PyTorch_iPSC_MN_ALS/data/annotations_idr_extra.csv
+[2027-01-01 04:04:47] Wrote /home/wong/PyTorch_iPSC_MN_ALS/Part1b/Part1b_MN_IDR_download.xlsx
+[2027-01-01 04:07:43] 1264 files selected; 0 already present; about 2.95 GB to fetch with 4 parallel connections
+[2027-01-01 04:08:13] 4/1264 files | 0.01 GB new | 0.31 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:08:43] 20/1264 files | 0.05 GB new | 0.78 MB/s | about 1.0 h left | failures 0
+[2027-01-01 04:09:13] 36/1264 files | 0.08 GB new | 0.93 MB/s | about 0.9 h left | failures 0
+[2027-01-01 04:09:43] 48/1264 files | 0.11 GB new | 0.93 MB/s | about 0.8 h left | failures 0
+[2027-01-01 04:10:13] 62/1264 files | 0.14 GB new | 0.96 MB/s | about 0.8 h left | failures 0
+[2027-01-01 04:10:43] 79/1264 files | 0.18 GB new | 1.02 MB/s | about 0.7 h left | failures 0
+[2027-01-01 04:11:13] 91/1264 files | 0.21 GB new | 1.01 MB/s | about 0.8 h left | failures 0
+[2027-01-01 04:11:43] 93/1264 files | 0.22 GB new | 0.90 MB/s | about 0.8 h left | failures 0
+[2027-01-01 04:12:13] 98/1264 files | 0.23 GB new | 0.85 MB/s | about 0.9 h left | failures 0
+[2027-01-01 04:12:43] 103/1264 files | 0.24 GB new | 0.80 MB/s | about 0.9 h left | failures 0
+[2027-01-01 04:13:13] 112/1264 files | 0.26 GB new | 0.79 MB/s | about 0.9 h left | failures 0
+[2027-01-01 04:13:43] 114/1264 files | 0.27 GB new | 0.74 MB/s | about 1.0 h left | failures 0
+[2027-01-01 04:14:13] 114/1264 files | 0.27 GB new | 0.68 MB/s | about 1.1 h left | failures 0
+[2027-01-01 04:14:43] 121/1264 files | 0.28 GB new | 0.67 MB/s | about 1.1 h left | failures 0
+[2027-01-01 04:15:13] 127/1264 files | 0.30 GB new | 0.66 MB/s | about 1.1 h left | failures 0
+[2027-01-01 04:15:43] 134/1264 files | 0.31 GB new | 0.65 MB/s | about 1.1 h left | failures 0
+[2027-01-01 04:16:13] 141/1264 files | 0.33 GB new | 0.65 MB/s | about 1.1 h left | failures 0
+[2027-01-01 04:16:43] 145/1264 files | 0.34 GB new | 0.63 MB/s | about 1.2 h left | failures 0
+[2027-01-01 04:17:13] 147/1264 files | 0.34 GB new | 0.60 MB/s | about 1.2 h left | failures 0
+[2027-01-01 04:17:43] 149/1264 files | 0.35 GB new | 0.58 MB/s | about 1.2 h left | failures 0
+[2027-01-01 04:18:13] 152/1264 files | 0.35 GB new | 0.56 MB/s | about 1.3 h left | failures 0
+[2027-01-01 04:18:43] 154/1264 files | 0.36 GB new | 0.54 MB/s | about 1.3 h left | failures 0
+[2027-01-01 04:19:13] 154/1264 files | 0.36 GB new | 0.52 MB/s | about 1.4 h left | failures 0
+[2027-01-01 04:19:43] 154/1264 files | 0.36 GB new | 0.50 MB/s | about 1.4 h left | failures 0
+[2027-01-01 04:20:13] 158/1264 files | 0.37 GB new | 0.49 MB/s | about 1.5 h left | failures 0
+[2027-01-01 04:20:43] 158/1264 files | 0.37 GB new | 0.47 MB/s | about 1.5 h left | failures 0
+[2027-01-01 04:21:13] 160/1264 files | 0.37 GB new | 0.46 MB/s | about 1.6 h left | failures 0
+[2027-01-01 04:21:43] 161/1264 files | 0.38 GB new | 0.45 MB/s | about 1.6 h left | failures 0
+[2027-01-01 04:22:13] 161/1264 files | 0.38 GB new | 0.43 MB/s | about 1.7 h left | failures 0
+[2027-01-01 04:22:43] 161/1264 files | 0.38 GB new | 0.42 MB/s | about 1.7 h left | failures 0
+[2027-01-01 04:23:13] 162/1264 files | 0.38 GB new | 0.41 MB/s | about 1.8 h left | failures 0
+[2027-01-01 04:23:43] 162/1264 files | 0.38 GB new | 0.39 MB/s | about 1.8 h left | failures 0
+[2027-01-01 04:24:13] 163/1264 files | 0.38 GB new | 0.38 MB/s | about 1.9 h left | failures 0
+[2027-01-01 04:24:43] 164/1264 files | 0.38 GB new | 0.38 MB/s | about 1.9 h left | failures 0
+[2027-01-01 04:25:13] 167/1264 files | 0.39 GB new | 0.37 MB/s | about 1.9 h left | failures 0
+[2027-01-01 04:25:43] 168/1264 files | 0.39 GB new | 0.36 MB/s | about 2.0 h left | failures 0
+[2027-01-01 04:26:13] 170/1264 files | 0.40 GB new | 0.36 MB/s | about 2.0 h left | failures 0
+[2027-01-01 04:26:43] 171/1264 files | 0.40 GB new | 0.35 MB/s | about 2.0 h left | failures 0
+[2027-01-01 04:27:13] 172/1264 files | 0.40 GB new | 0.34 MB/s | about 2.1 h left | failures 0
+[2027-01-01 04:27:43] 173/1264 files | 0.40 GB new | 0.34 MB/s | about 2.1 h left | failures 0
+[2027-01-01 04:28:13] 175/1264 files | 0.41 GB new | 0.33 MB/s | about 2.1 h left | failures 0
+[2027-01-01 04:28:43] 176/1264 files | 0.41 GB new | 0.33 MB/s | about 2.2 h left | failures 0
+[2027-01-01 04:29:13] 176/1264 files | 0.41 GB new | 0.32 MB/s | about 2.2 h left | failures 0
+[2027-01-01 04:29:43] 178/1264 files | 0.42 GB new | 0.31 MB/s | about 2.2 h left | failures 0
+[2027-01-01 04:30:13] 179/1264 files | 0.42 GB new | 0.31 MB/s | about 2.3 h left | failures 0
+[2027-01-01 04:30:43] 180/1264 files | 0.42 GB new | 0.30 MB/s | about 2.3 h left | failures 0
+[2027-01-01 04:31:13] 183/1264 files | 0.43 GB new | 0.30 MB/s | about 2.3 h left | failures 0
+[2027-01-01 04:31:43] 185/1264 files | 0.43 GB new | 0.30 MB/s | about 2.3 h left | failures 0
+[2027-01-01 04:32:13] 187/1264 files | 0.44 GB new | 0.30 MB/s | about 2.4 h left | failures 0
+[2027-01-01 04:32:43] 190/1264 files | 0.44 GB new | 0.30 MB/s | about 2.4 h left | failures 0
+[2027-01-01 04:33:13] 193/1264 files | 0.45 GB new | 0.29 MB/s | about 2.4 h left | failures 0
+[2027-01-01 04:33:43] 197/1264 files | 0.46 GB new | 0.29 MB/s | about 2.3 h left | failures 0
+[2027-01-01 04:34:13] 199/1264 files | 0.46 GB new | 0.29 MB/s | about 2.4 h left | failures 0
+[2027-01-01 04:34:43] 201/1264 files | 0.47 GB new | 0.29 MB/s | about 2.4 h left | failures 0
+[2027-01-01 04:35:13] 203/1264 files | 0.47 GB new | 0.29 MB/s | about 2.4 h left | failures 0
+[2027-01-01 04:35:43] 206/1264 files | 0.48 GB new | 0.29 MB/s | about 2.4 h left | failures 0
+[2027-01-01 04:36:13] 208/1264 files | 0.49 GB new | 0.28 MB/s | about 2.4 h left | failures 0
+[2027-01-01 04:36:43] 208/1264 files | 0.49 GB new | 0.28 MB/s | about 2.5 h left | failures 0
+[2027-01-01 04:37:13] 209/1264 files | 0.49 GB new | 0.28 MB/s | about 2.5 h left | failures 0
+[2027-01-01 04:37:43] 211/1264 files | 0.49 GB new | 0.27 MB/s | about 2.5 h left | failures 0
+[2027-01-01 04:38:13] 214/1264 files | 0.50 GB new | 0.27 MB/s | about 2.5 h left | failures 0
+[2027-01-01 04:38:43] 215/1264 files | 0.50 GB new | 0.27 MB/s | about 2.5 h left | failures 0
+[2027-01-01 04:39:13] 217/1264 files | 0.51 GB new | 0.27 MB/s | about 2.5 h left | failures 0
+[2027-01-01 04:39:43] 220/1264 files | 0.51 GB new | 0.27 MB/s | about 2.5 h left | failures 0
+[2027-01-01 04:40:13] 223/1264 files | 0.52 GB new | 0.27 MB/s | about 2.5 h left | failures 0
+[2027-01-01 04:40:43] 225/1264 files | 0.53 GB new | 0.27 MB/s | about 2.5 h left | failures 0
+[2027-01-01 04:41:13] 227/1264 files | 0.53 GB new | 0.26 MB/s | about 2.5 h left | failures 0
+[2027-01-01 04:41:43] 230/1264 files | 0.54 GB new | 0.26 MB/s | about 2.5 h left | failures 0
+[2027-01-01 04:42:13] 230/1264 files | 0.54 GB new | 0.26 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:42:43] 233/1264 files | 0.54 GB new | 0.26 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:43:13] 236/1264 files | 0.55 GB new | 0.26 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:43:43] 240/1264 files | 0.56 GB new | 0.26 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:44:13] 245/1264 files | 0.57 GB new | 0.26 MB/s | about 2.5 h left | failures 0
+[2027-01-01 04:44:43] 245/1264 files | 0.57 GB new | 0.26 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:45:13] 246/1264 files | 0.57 GB new | 0.26 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:45:43] 249/1264 files | 0.58 GB new | 0.25 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:46:13] 250/1264 files | 0.58 GB new | 0.25 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:46:43] 254/1264 files | 0.59 GB new | 0.25 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:47:13] 255/1264 files | 0.60 GB new | 0.25 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:47:43] 257/1264 files | 0.60 GB new | 0.25 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:48:13] 257/1264 files | 0.60 GB new | 0.25 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:48:43] 259/1264 files | 0.60 GB new | 0.25 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:49:13] 263/1264 files | 0.61 GB new | 0.25 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:49:43] 264/1264 files | 0.62 GB new | 0.24 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:50:13] 268/1264 files | 0.63 GB new | 0.25 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:50:43] 272/1264 files | 0.63 GB new | 0.25 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:51:13] 275/1264 files | 0.64 GB new | 0.25 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:51:43] 275/1264 files | 0.64 GB new | 0.24 MB/s | about 2.6 h left | failures 0
+[2027-01-01 04:52:13] 275/1264 files | 0.64 GB new | 0.24 MB/s | about 2.7 h left | failures 0
+[2027-01-01 04:52:43] 275/1264 files | 0.64 GB new | 0.24 MB/s | about 2.7 h left | failures 0
+[2027-01-01 04:53:13] 275/1264 files | 0.64 GB new | 0.24 MB/s | about 2.7 h left | failures 0
+[2027-01-01 04:53:43] 275/1264 files | 0.64 GB new | 0.23 MB/s | about 2.8 h left | failures 0
+[2027-01-01 04:54:13] 275/1264 files | 0.64 GB new | 0.23 MB/s | about 2.8 h left | failures 0
+[2027-01-01 04:54:43] 276/1264 files | 0.64 GB new | 0.23 MB/s | about 2.8 h left | failures 0
+[2027-01-01 04:55:13] 278/1264 files | 0.65 GB new | 0.23 MB/s | about 2.8 h left | failures 0
+[2027-01-01 04:55:43] 283/1264 files | 0.66 GB new | 0.23 MB/s | about 2.8 h left | failures 0
+[2027-01-01 04:56:13] 288/1264 files | 0.67 GB new | 0.23 MB/s | about 2.7 h left | failures 0
+[2027-01-01 04:56:43] 289/1264 files | 0.67 GB new | 0.23 MB/s | about 2.8 h left | failures 0
+[2027-01-01 04:57:13] 293/1264 files | 0.68 GB new | 0.23 MB/s | about 2.7 h left | failures 0
+[2027-01-01 04:57:43] 295/1264 files | 0.69 GB new | 0.23 MB/s | about 2.7 h left | failures 0
+[2027-01-01 04:58:13] 295/1264 files | 0.69 GB new | 0.23 MB/s | about 2.8 h left | failures 0
+[2027-01-01 04:58:43] 296/1264 files | 0.69 GB new | 0.23 MB/s | about 2.8 h left | failures 0
+[2027-01-01 04:59:13] 296/1264 files | 0.69 GB new | 0.22 MB/s | about 2.8 h left | failures 0
+[2027-01-01 04:59:43] 298/1264 files | 0.70 GB new | 0.22 MB/s | about 2.8 h left | failures 0
+[2027-01-01 05:00:13] 300/1264 files | 0.70 GB new | 0.22 MB/s | about 2.8 h left | failures 0
+[2027-01-01 05:00:43] 300/1264 files | 0.70 GB new | 0.22 MB/s | about 2.8 h left | failures 0
+[2027-01-01 05:01:13] 302/1264 files | 0.70 GB new | 0.22 MB/s | about 2.8 h left | failures 0
+[2027-01-01 05:01:43] 303/1264 files | 0.71 GB new | 0.22 MB/s | about 2.9 h left | failures 0
+[2027-01-01 05:02:13] 305/1264 files | 0.71 GB new | 0.22 MB/s | about 2.9 h left | failures 0
+[2027-01-01 05:02:43] 306/1264 files | 0.71 GB new | 0.22 MB/s | about 2.9 h left | failures 0
+[2027-01-01 05:03:13] 307/1264 files | 0.72 GB new | 0.22 MB/s | about 2.9 h left | failures 0
+[2027-01-01 05:03:43] 310/1264 files | 0.72 GB new | 0.22 MB/s | about 2.9 h left | failures 0
+[2027-01-01 05:04:13] 310/1264 files | 0.72 GB new | 0.21 MB/s | about 2.9 h left | failures 0
+[2027-01-01 05:04:43] 312/1264 files | 0.73 GB new | 0.21 MB/s | about 2.9 h left | failures 0
+[2027-01-01 05:05:13] 312/1264 files | 0.73 GB new | 0.21 MB/s | about 2.9 h left | failures 0
+[2027-01-01 05:05:43] 314/1264 files | 0.73 GB new | 0.21 MB/s | about 2.9 h left | failures 0
+[2027-01-01 05:06:13] 314/1264 files | 0.73 GB new | 0.21 MB/s | about 2.9 h left | failures 0
+[2027-01-01 05:06:43] 316/1264 files | 0.74 GB new | 0.21 MB/s | about 2.9 h left | failures 0
+[2027-01-01 05:07:13] 316/1264 files | 0.74 GB new | 0.21 MB/s | about 3.0 h left | failures 0
+[2027-01-01 05:07:43] 317/1264 files | 0.74 GB new | 0.21 MB/s | about 3.0 h left | failures 0
+[2027-01-01 05:08:13] 318/1264 files | 0.74 GB new | 0.20 MB/s | about 3.0 h left | failures 0
+[2027-01-01 05:08:43] 319/1264 files | 0.74 GB new | 0.20 MB/s | about 3.0 h left | failures 0
+[2027-01-01 05:09:13] 319/1264 files | 0.74 GB new | 0.20 MB/s | about 3.0 h left | failures 0
+[2027-01-01 05:09:43] 319/1264 files | 0.74 GB new | 0.20 MB/s | about 3.1 h left | failures 0
+[2027-01-01 05:10:04] 1264 files selected; 321 already present; about 2.20 GB to fetch with 8 parallel connections
+[2027-01-01 05:10:34] 321/1264 files | 0.00 GB new | 0.00 MB/s | about nan h left | failures 0
+[2027-01-01 05:11:04] 322/1264 files | 0.00 GB new | 0.04 MB/s | about 15.7 h left | failures 0
+[2027-01-01 05:11:34] 329/1264 files | 0.02 GB new | 0.21 MB/s | about 2.9 h left | failures 0
+[2027-01-01 05:12:04] 331/1264 files | 0.02 GB new | 0.19 MB/s | about 3.1 h left | failures 0
+[2027-01-01 05:12:34] 332/1264 files | 0.03 GB new | 0.17 MB/s | about 3.5 h left | failures 0
+[2027-01-01 05:13:04] 333/1264 files | 0.03 GB new | 0.16 MB/s | about 3.9 h left | failures 0
+[2027-01-01 05:13:34] 336/1264 files | 0.04 GB new | 0.17 MB/s | about 3.6 h left | failures 0
+[2027-01-01 05:14:04] 338/1264 files | 0.04 GB new | 0.17 MB/s | about 3.6 h left | failures 0
+[2027-01-01 05:14:34] 341/1264 files | 0.05 GB new | 0.17 MB/s | about 3.5 h left | failures 0
+[2027-01-01 05:15:04] 342/1264 files | 0.05 GB new | 0.16 MB/s | about 3.7 h left | failures 0
+[2027-01-01 05:15:34] 343/1264 files | 0.05 GB new | 0.16 MB/s | about 3.8 h left | failures 0
+[2027-01-01 05:16:04] 343/1264 files | 0.05 GB new | 0.14 MB/s | about 4.2 h left | failures 0
+[2027-01-01 05:16:34] 343/1264 files | 0.05 GB new | 0.13 MB/s | about 4.5 h left | failures 0
+[2027-01-01 05:17:04] 343/1264 files | 0.05 GB new | 0.12 MB/s | about 4.9 h left | failures 0
+[2027-01-01 05:17:34] 343/1264 files | 0.05 GB new | 0.11 MB/s | about 5.2 h left | failures 0
+[2027-01-01 05:18:04] 344/1264 files | 0.05 GB new | 0.11 MB/s | about 5.3 h left | failures 0
+[2027-01-01 05:18:34] 347/1264 files | 0.06 GB new | 0.12 MB/s | about 5.0 h left | failures 0
+[2027-01-01 05:19:04] 352/1264 files | 0.07 GB new | 0.13 MB/s | about 4.4 h left | failures 0
+[2027-01-01 05:19:34] 358/1264 files | 0.09 GB new | 0.15 MB/s | about 3.9 h left | failures 0
+[2027-01-01 05:20:04] 360/1264 files | 0.09 GB new | 0.15 MB/s | about 3.9 h left | failures 0
+[2027-01-01 05:20:34] 368/1264 files | 0.11 GB new | 0.17 MB/s | about 3.3 h left | failures 0
+[2027-01-01 05:21:04] 374/1264 files | 0.12 GB new | 0.19 MB/s | about 3.1 h left | failures 0
+[2027-01-01 05:21:34] 379/1264 files | 0.14 GB new | 0.20 MB/s | about 2.9 h left | failures 0
+[2027-01-01 05:22:04] 388/1264 files | 0.16 GB new | 0.22 MB/s | about 2.6 h left | failures 0
+[2027-01-01 05:22:34] 402/1264 files | 0.19 GB new | 0.25 MB/s | about 2.2 h left | failures 0
+[2027-01-01 05:23:04] 416/1264 files | 0.22 GB new | 0.28 MB/s | about 1.9 h left | failures 0
+[2027-01-01 05:23:34] 427/1264 files | 0.25 GB new | 0.31 MB/s | about 1.8 h left | failures 0
+[2027-01-01 05:24:04] 457/1264 files | 0.32 GB new | 0.38 MB/s | about 1.4 h left | failures 0
+[2027-01-01 05:24:34] 519/1264 files | 0.46 GB new | 0.53 MB/s | about 0.9 h left | failures 0
+[2027-01-01 05:25:04] 580/1264 files | 0.60 GB new | 0.67 MB/s | about 0.7 h left | failures 0
+[2027-01-01 05:25:34] 641/1264 files | 0.75 GB new | 0.80 MB/s | about 0.5 h left | failures 0
+[2027-01-01 05:26:04] 713/1264 files | 0.92 GB new | 0.95 MB/s | about 0.4 h left | failures 0
+[2027-01-01 05:26:34] 775/1264 files | 1.06 GB new | 1.07 MB/s | about 0.3 h left | failures 0
+[2027-01-01 05:27:04] 815/1264 files | 1.15 GB new | 1.13 MB/s | about 0.3 h left | failures 0
+[2027-01-01 05:27:34] 855/1264 files | 1.25 GB new | 1.19 MB/s | about 0.2 h left | failures 0
+[2027-01-01 05:28:04] 887/1264 files | 1.32 GB new | 1.22 MB/s | about 0.2 h left | failures 0
+[2027-01-01 05:28:34] 924/1264 files | 1.41 GB new | 1.27 MB/s | about 0.2 h left | failures 0
+[2027-01-01 05:29:04] 959/1264 files | 1.49 GB new | 1.31 MB/s | about 0.2 h left | failures 0
+[2027-01-01 05:29:34] 994/1264 files | 1.57 GB new | 1.34 MB/s | about 0.1 h left | failures 0
+[2027-01-01 05:30:04] 1020/1264 files | 1.63 GB new | 1.36 MB/s | about 0.1 h left | failures 0
+[2027-01-01 05:30:34] 1040/1264 files | 1.68 GB new | 1.36 MB/s | about 0.1 h left | failures 0
+[2027-01-01 05:31:04] 1057/1264 files | 1.72 GB new | 1.36 MB/s | about 0.1 h left | failures 0
+[2027-01-01 05:31:34] 1069/1264 files | 1.75 GB new | 1.35 MB/s | about 0.1 h left | failures 0
+[2027-01-01 05:32:04] 1081/1264 files | 1.77 GB new | 1.34 MB/s | about 0.1 h left | failures 0
+[2027-01-01 05:32:34] 1091/1264 files | 1.80 GB new | 1.33 MB/s | about 0.1 h left | failures 0
+[2027-01-01 05:33:04] 1106/1264 files | 1.83 GB new | 1.33 MB/s | about 0.1 h left | failures 0
+[2027-01-01 05:33:34] 1124/1264 files | 1.87 GB new | 1.33 MB/s | about 0.1 h left | failures 0
+[2027-01-01 05:34:04] 1141/1264 files | 1.91 GB new | 1.33 MB/s | about 0.1 h left | failures 0
+[2027-01-01 05:34:34] 1154/1264 files | 1.94 GB new | 1.32 MB/s | about 0.1 h left | failures 0
+[2027-01-01 05:35:04] 1166/1264 files | 1.97 GB new | 1.31 MB/s | about 0.0 h left | failures 0
+[2027-01-01 05:35:34] 1189/1264 files | 2.03 GB new | 1.32 MB/s | about 0.0 h left | failures 0
+[2027-01-01 05:36:04] 1217/1264 files | 2.09 GB new | 1.34 MB/s | about 0.0 h left | failures 0
+[2027-01-01 05:36:34] 1247/1264 files | 2.16 GB new | 1.36 MB/s | about 0.0 h left | failures 0
+[2027-01-01 05:37:04] 1263/1264 files | 2.20 GB new | 1.36 MB/s | about 0.0 h left | failures 0
+[2027-01-01 05:37:24] Downloaded 943 new, skipped 321 already present, 0 failed, in 0.46 h
+[2027-01-01 05:37:24] GR-P1B-07 PASS: 1264/1264 selected files present and readable as 1080x1080 uint16
