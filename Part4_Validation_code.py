@@ -379,7 +379,7 @@ def main():
             f"its parents: {r.get('isogenic_between_parents', 'n/a')}, AUC parents vs isogenic "
             f"{r['auc_parents_vs_isogenic']:.3f}" for r in iso_tab.to_dict("records"))
         guard("GR-P4-04", "PASS", f"reported (isogenic line {iso_donor}, R155C corrected; negative shift = towards "
-              f"control; the gap between the two parent clones is the reference for clone-to-clone variation): {msg}")
+              f"control; reference: gap between the two parent clones): {msg}")
     else:
         guard("GR-P4-04", "WARN", "isogenic comparison not available: no isogenic fields in the Part2 or Part3 tables")
 

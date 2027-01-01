@@ -605,8 +605,7 @@ def main():
     guard("GR-P3-04", status,
           f"technical control: {len(chk)} kept tiles recomputed from the projection file with the Part1c scaling are "
           f"identical to the stored tiles in {same}/{len(chk)} (largest pixel difference {maxdiff}; median DAPI r "
-          f"{med_own:.3f}, against {med_oth:.3f} when each tile is paired with another sampled tile). Checks that "
-          f"tile rows, fields and plates line up")
+          f"{med_own:.3f}, against {med_oth:.3f} when each tile is paired with another sampled tile)")
 
     # 5. design
     mdf = p2s.reset_index(drop=True)
@@ -706,7 +705,7 @@ def main():
     guard("GR-P3-07", "PASS" if auc_sh <= hi_b and n_na == len(no_tiles) else "FAIL",
           f"negative control (labels shuffled within each donor and plate, same ALS share in each; random field "
           f"split): field AUC {auc_sh:.3f}, expected at most {hi_b:.3f} (0.5 + 4 null SE); fields without a score "
-          f"{n_na} (expected {len(no_tiles)}). A higher value would mean leakage between training and test fields")
+          f"{n_na} (expected {len(no_tiles)})")
 
     # 8. CNN planted control (code check): same labels and folds, DAPI blur planted in the label-1 fields
     plant_sh = torch.zeros(len(kt), dtype=torch.bool)
@@ -782,8 +781,7 @@ def main():
     guard("GR-P3-11", "PASS" if neg.mean() <= NEG_MAX else "WARN",
           f"negative control (arbitrary donor groupings, each with one control and one ALS donor): mean donor-split "
           f"field AUC {neg.mean():.3f} over {len(neg)} groupings (range {neg.min():.3f}-{neg.max():.3f}); expected "
-          f"at most {NEG_MAX}. With five donors, leave-one-donor-out AUC sits at or below 0.5 when there is no group "
-          f"effect, so values under 0.5 are expected")
+          f"at most {NEG_MAX}")
 
     # 11. planted artifact in two donors (one control, one ALS), donor split
     mixed = [(c, a) for c in ctrl_d for a in als_d]
@@ -798,8 +796,7 @@ def main():
     guard("GR-P3-12", "PASS" if auc_pdn >= 0.75 else "WARN",
           f"planted control (donor structure): the DAPI blur planted in all tiles of donors {pl_group} (arbitrary "
           f"labels) gives donor-split field AUC {auc_pdn:.3f} (expected at least 0.75), against {auc_pdn0:.3f} for "
-          f"the same labels without the blur. A technical artifact shared by the labelled donors is learned and "
-          f"carried to unseen donors; a lower value would mean donor differences in the images hide it")
+          f"the same labels without the blur")
 
     # 12. isogenic line (model of the fold without its donor) and new lines (model on all main fields)
     iso_rows, iso_ok, iso_msg = pd.DataFrame(), False, "no isogenic fields"

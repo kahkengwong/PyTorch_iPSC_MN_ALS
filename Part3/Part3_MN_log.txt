@@ -1,120 +1,120 @@
-[2027-01-01 10:23:50] Part3 start | root /home/wong/PyTorch_iPSC_MN_ALS
-[2027-01-01 10:23:51] GR-P3-01 PASS: Part1c guardrails report 0 FAIL, Part2 0 FAIL; tile file (20544, 3, 224, 224) uint8 matches 1284 fields x 16 tiles: True; tile table rows line up with the tile file (tile_index 0..n-1, field_index = tile_index // 16): True; field_index runs 0..n-1: True; Part2 main-set rows (886) agree with Part1c on donor, group, plate, set and QC: True
-[2027-01-01 10:23:51] GR-P3-02 PASS: torch 2.16.0+cu132, torchvision 0.29.2+cu132; GPU NVIDIA GeForce RTX 4090 (using 1 of 1); ImageNet weights (IMAGENET1K_V1) loaded; settings {'EPOCHS': 8, 'BATCH': 128, 'IMG_SIZE': 224, 'PRETRAINED': True, 'PLANT_SIGMA': 2.0}; learning rates backbone 0.0001, head 0.001, weight decay 0.0001, cosine schedule, no early stopping (the last epoch is used); deterministic algorithms on; settings that differ from the pre-specified ones: none
-[2027-01-01 10:23:52] GR-P3-03 PASS: 15194 kept tiles loaded (2.3 GB, held in GPU memory) from 1246 QC-passing fields; tiles per set isogenic 368, main 10754, new_lines 778, stress_plate 3294; main-set tiles per donor ALS-A 3226, ALS-B 3228, CTRL1 1269, CTRL2 1400, CTRL3 1631; main-set fields without kept tiles 0 (left out of the CNN and probe metrics); kept tiles in fields failing QC 0 (expected 0)
-[2027-01-01 10:23:52] GR-P3-04 PASS: technical control: 48 kept tiles recomputed from the projection file with the Part1c scaling are identical to the stored tiles in 48/48 (largest pixel difference 0; median DAPI r 1.000, against 0.011 when each tile is paired with another sampled tile). Checks that tile rows, fields and plates line up
-[2027-01-01 10:23:52] GR-P3-05 PASS: main set 886 fields (523 ALS, 363 control), 10754 tiles; 3 control and 2 ALS donors (expected 3 and 2); random field folds read from Part2 equal the folds recomputed with seed 735921: True; random well folds (80 wells) likewise, with no well in both training and test: True; stress plate P03 278 fields, 3294 tiles, donors with both conditions 5 (positive control runs)
-[2027-01-01 10:23:54] Embeddings: 15194 tiles to 1246 field means of 512 values in 1 s; wrote /home/wong/PyTorch_iPSC_MN_ALS/data/Part3_MN_field_embeddings.npy
-[2027-01-01 10:23:55] GR-P3-06 PASS: linear probe (logistic regression on frozen ImageNet ResNet18 features, field means of tile features): AUC random field split 0.824, random well split 0.730, donor split 0.418 (exact permutation p = 0.30 over 10 donor labelings); arbitrary donor groupings mean 0.217 (expected at most 0.65); stress positive control mean AUC within held-out donors 1.000 (expected at least 0.80); 886 main fields
-[2027-01-01 10:23:55] CNN: 96 fits planned, 8 epochs each, on cuda
-[2027-01-01 10:24:11] Fit 1/96 shuffled labels | fold 0: loss 0.712 to 0.507 | 16 s | 0.3 min elapsed | about 25 min left
-[2027-01-01 10:24:27] Fit 2/96 shuffled labels | fold 1: loss 0.713 to 0.529 | 16 s | 0.5 min elapsed | about 25 min left
-[2027-01-01 10:24:43] Fit 3/96 shuffled labels | fold 2: loss 0.715 to 0.522 | 16 s | 0.8 min elapsed | about 25 min left
-[2027-01-01 10:24:59] Fit 4/96 shuffled labels | fold 3: loss 0.711 to 0.518 | 16 s | 1.1 min elapsed | about 24 min left
-[2027-01-01 10:25:14] Fit 5/96 shuffled labels | fold 4: loss 0.709 to 0.521 | 16 s | 1.3 min elapsed | about 24 min left
-[2027-01-01 10:25:14] GR-P3-07 PASS: negative control (labels shuffled within each donor and plate, same ALS share in each; random field split): field AUC 0.473, expected at most 0.579 (0.5 + 4 null SE); fields without a score 0 (expected 0). A higher value would mean leakage between training and test fields
-[2027-01-01 10:25:31] Fit 6/96 planted blur, shuffled labels | fold 0: loss 0.363 to 0.044 | 16 s | 1.6 min elapsed | about 24 min left
-[2027-01-01 10:25:47] Fit 7/96 planted blur, shuffled labels | fold 1: loss 0.341 to 0.043 | 16 s | 1.9 min elapsed | about 24 min left
-[2027-01-01 10:26:03] Fit 8/96 planted blur, shuffled labels | fold 2: loss 0.356 to 0.046 | 16 s | 2.1 min elapsed | about 24 min left
-[2027-01-01 10:26:20] Fit 9/96 planted blur, shuffled labels | fold 3: loss 0.359 to 0.046 | 16 s | 2.4 min elapsed | about 23 min left
-[2027-01-01 10:26:37] Fit 10/96 planted blur, shuffled labels | fold 4: loss 0.350 to 0.047 | 17 s | 2.7 min elapsed | about 23 min left
-[2027-01-01 10:26:37] GR-P3-08 PASS: planted control (code check): the same shuffled labels and folds, with a Gaussian blur (sigma 2.0 px at 224 px) of the DAPI channel planted in every label-1 field, give field AUC 1.000 (expected at least 0.75, against 0.473 without the blur)
-[2027-01-01 10:26:41] Fit 11/96 stress positive control | fold ALS-A: loss 0.139 to 0.005 | 5 s | 2.8 min elapsed | about 21 min left
-[2027-01-01 10:26:46] Fit 12/96 stress positive control | fold ALS-B: loss 0.146 to 0.010 | 5 s | 2.8 min elapsed | about 20 min left
-[2027-01-01 10:26:51] Fit 13/96 stress positive control | fold CTRL1: loss 0.120 to 0.010 | 5 s | 2.9 min elapsed | about 19 min left
-[2027-01-01 10:26:56] Fit 14/96 stress positive control | fold CTRL2: loss 0.121 to 0.005 | 5 s | 3.0 min elapsed | about 18 min left
-[2027-01-01 10:27:02] Fit 15/96 stress positive control | fold CTRL3: loss 0.121 to 0.007 | 5 s | 3.1 min elapsed | about 17 min left
-[2027-01-01 10:27:02] GR-P3-09 PASS: positive control (osmotic stress vs untreated on P03, donor split, BIII channel empty for both classes): mean field AUC within held-out donors 1.000 (expected at least 0.80); per donor ALS-A 1.00, ALS-B 1.00, CTRL1 1.00, CTRL2 1.00, CTRL3 1.00; pooled 1.000
-[2027-01-01 10:27:19] Fit 16/96 random tile split (true labels) | fold 0: loss 0.565 to 0.189 | 17 s | 3.4 min elapsed | about 17 min left
-[2027-01-01 10:27:37] Fit 17/96 random tile split (true labels) | fold 1: loss 0.561 to 0.191 | 17 s | 3.7 min elapsed | about 17 min left
-[2027-01-01 10:27:54] Fit 18/96 random tile split (true labels) | fold 2: loss 0.569 to 0.196 | 17 s | 4.0 min elapsed | about 17 min left
-[2027-01-01 10:28:11] Fit 19/96 random tile split (true labels) | fold 3: loss 0.576 to 0.188 | 17 s | 4.3 min elapsed | about 17 min left
-[2027-01-01 10:28:28] Fit 20/96 random tile split (true labels) | fold 4: loss 0.566 to 0.180 | 17 s | 4.6 min elapsed | about 17 min left
-[2027-01-01 10:28:46] Fit 21/96 random field split (true labels) | fold 0: loss 0.564 to 0.189 | 17 s | 4.8 min elapsed | about 17 min left
-[2027-01-01 10:29:03] Fit 22/96 random field split (true labels) | fold 1: loss 0.554 to 0.182 | 17 s | 5.1 min elapsed | about 17 min left
-[2027-01-01 10:29:20] Fit 23/96 random field split (true labels) | fold 2: loss 0.563 to 0.177 | 17 s | 5.4 min elapsed | about 17 min left
-[2027-01-01 10:29:38] Fit 24/96 random field split (true labels) | fold 3: loss 0.564 to 0.184 | 17 s | 5.7 min elapsed | about 17 min left
-[2027-01-01 10:29:55] Fit 25/96 random field split (true labels) | fold 4: loss 0.572 to 0.186 | 17 s | 6.0 min elapsed | about 17 min left
-[2027-01-01 10:30:12] Fit 26/96 random well split (true labels) | fold 0: loss 0.557 to 0.176 | 17 s | 6.3 min elapsed | about 17 min left
-[2027-01-01 10:30:29] Fit 27/96 random well split (true labels) | fold 1: loss 0.544 to 0.170 | 17 s | 6.6 min elapsed | about 17 min left
-[2027-01-01 10:30:47] Fit 28/96 random well split (true labels) | fold 2: loss 0.564 to 0.179 | 17 s | 6.9 min elapsed | about 17 min left
-[2027-01-01 10:31:04] Fit 29/96 random well split (true labels) | fold 3: loss 0.546 to 0.167 | 17 s | 7.1 min elapsed | about 17 min left
-[2027-01-01 10:31:21] Fit 30/96 random well split (true labels) | fold 4: loss 0.565 to 0.186 | 17 s | 7.4 min elapsed | about 16 min left
-[2027-01-01 10:31:37] Fit 31/96 donor split (true labels) | fold ALS-A: loss 0.494 to 0.145 | 16 s | 7.7 min elapsed | about 16 min left
-[2027-01-01 10:31:54] Fit 32/96 donor split (true labels) | fold ALS-B: loss 0.586 to 0.174 | 16 s | 8.0 min elapsed | about 16 min left
-[2027-01-01 10:32:12] Fit 33/96 donor split (true labels) | fold CTRL1: loss 0.523 to 0.155 | 18 s | 8.3 min elapsed | about 16 min left
-[2027-01-01 10:32:30] Fit 34/96 donor split (true labels) | fold CTRL2: loss 0.525 to 0.143 | 18 s | 8.6 min elapsed | about 16 min left
-[2027-01-01 10:32:48] Fit 35/96 donor split (true labels) | fold CTRL3: loss 0.541 to 0.149 | 18 s | 8.9 min elapsed | about 15 min left
-[2027-01-01 10:33:02] Fit 36/96 donor labeling ALS-A+CTRL1 | fold ALS-A: loss 0.491 to 0.107 | 14 s | 9.1 min elapsed | about 15 min left
-[2027-01-01 10:33:16] Fit 37/96 donor labeling ALS-A+CTRL1 | fold ALS-B: loss 0.604 to 0.202 | 14 s | 9.4 min elapsed | about 15 min left
-[2027-01-01 10:33:34] Fit 38/96 donor labeling ALS-A+CTRL1 | fold CTRL1: loss 0.613 to 0.219 | 18 s | 9.7 min elapsed | about 15 min left
-[2027-01-01 10:33:51] Fit 39/96 donor labeling ALS-A+CTRL1 | fold CTRL2: loss 0.644 to 0.250 | 17 s | 9.9 min elapsed | about 15 min left
-[2027-01-01 10:34:08] Fit 40/96 donor labeling ALS-A+CTRL1 | fold CTRL3: loss 0.609 to 0.227 | 17 s | 10.2 min elapsed | about 14 min left
-[2027-01-01 10:34:23] Fit 41/96 donor labeling ALS-A+CTRL2 | fold ALS-A: loss 0.466 to 0.113 | 14 s | 10.5 min elapsed | about 14 min left
-[2027-01-01 10:34:37] Fit 42/96 donor labeling ALS-A+CTRL2 | fold ALS-B: loss 0.576 to 0.154 | 14 s | 10.7 min elapsed | about 14 min left
-[2027-01-01 10:34:54] Fit 43/96 donor labeling ALS-A+CTRL2 | fold CTRL1: loss 0.598 to 0.198 | 18 s | 11.0 min elapsed | about 14 min left
-[2027-01-01 10:35:12] Fit 44/96 donor labeling ALS-A+CTRL2 | fold CTRL2: loss 0.599 to 0.193 | 17 s | 11.3 min elapsed | about 13 min left
-[2027-01-01 10:35:29] Fit 45/96 donor labeling ALS-A+CTRL2 | fold CTRL3: loss 0.516 to 0.167 | 17 s | 11.6 min elapsed | about 13 min left
-[2027-01-01 10:35:43] Fit 46/96 donor labeling ALS-A+CTRL3 | fold ALS-A: loss 0.479 to 0.106 | 14 s | 11.8 min elapsed | about 13 min left
-[2027-01-01 10:35:57] Fit 47/96 donor labeling ALS-A+CTRL3 | fold ALS-B: loss 0.534 to 0.153 | 14 s | 12.0 min elapsed | about 13 min left
-[2027-01-01 10:36:15] Fit 48/96 donor labeling ALS-A+CTRL3 | fold CTRL1: loss 0.550 to 0.196 | 18 s | 12.3 min elapsed | about 12 min left
-[2027-01-01 10:36:32] Fit 49/96 donor labeling ALS-A+CTRL3 | fold CTRL2: loss 0.501 to 0.176 | 17 s | 12.6 min elapsed | about 12 min left
-[2027-01-01 10:36:49] Fit 50/96 donor labeling ALS-A+CTRL3 | fold CTRL3: loss 0.549 to 0.184 | 17 s | 12.9 min elapsed | about 12 min left
-[2027-01-01 10:37:04] Fit 51/96 donor labeling ALS-B+CTRL1 | fold ALS-A: loss 0.456 to 0.126 | 14 s | 13.1 min elapsed | about 12 min left
-[2027-01-01 10:37:18] Fit 52/96 donor labeling ALS-B+CTRL1 | fold ALS-B: loss 0.439 to 0.087 | 14 s | 13.4 min elapsed | about 11 min left
-[2027-01-01 10:37:35] Fit 53/96 donor labeling ALS-B+CTRL1 | fold CTRL1: loss 0.510 to 0.166 | 18 s | 13.7 min elapsed | about 11 min left
-[2027-01-01 10:37:53] Fit 54/96 donor labeling ALS-B+CTRL1 | fold CTRL2: loss 0.516 to 0.172 | 17 s | 14.0 min elapsed | about 11 min left
-[2027-01-01 10:38:10] Fit 55/96 donor labeling ALS-B+CTRL1 | fold CTRL3: loss 0.536 to 0.168 | 17 s | 14.2 min elapsed | about 11 min left
-[2027-01-01 10:38:24] Fit 56/96 donor labeling ALS-B+CTRL2 | fold ALS-A: loss 0.532 to 0.151 | 14 s | 14.5 min elapsed | about 10 min left
-[2027-01-01 10:38:38] Fit 57/96 donor labeling ALS-B+CTRL2 | fold ALS-B: loss 0.516 to 0.127 | 14 s | 14.7 min elapsed | about 10 min left
-[2027-01-01 10:38:56] Fit 58/96 donor labeling ALS-B+CTRL2 | fold CTRL1: loss 0.559 to 0.196 | 18 s | 15.0 min elapsed | about 10 min left
-[2027-01-01 10:39:13] Fit 59/96 donor labeling ALS-B+CTRL2 | fold CTRL2: loss 0.547 to 0.191 | 17 s | 15.3 min elapsed | about 10 min left
-[2027-01-01 10:39:30] Fit 60/96 donor labeling ALS-B+CTRL2 | fold CTRL3: loss 0.618 to 0.228 | 17 s | 15.6 min elapsed | about 9 min left
-[2027-01-01 10:39:44] Fit 61/96 donor labeling ALS-B+CTRL3 | fold ALS-A: loss 0.562 to 0.173 | 14 s | 15.8 min elapsed | about 9 min left
-[2027-01-01 10:39:58] Fit 62/96 donor labeling ALS-B+CTRL3 | fold ALS-B: loss 0.572 to 0.155 | 14 s | 16.0 min elapsed | about 9 min left
-[2027-01-01 10:40:15] Fit 63/96 donor labeling ALS-B+CTRL3 | fold CTRL1: loss 0.612 to 0.201 | 17 s | 16.3 min elapsed | about 9 min left
-[2027-01-01 10:40:32] Fit 64/96 donor labeling ALS-B+CTRL3 | fold CTRL2: loss 0.646 to 0.249 | 17 s | 16.6 min elapsed | about 8 min left
-[2027-01-01 10:40:49] Fit 65/96 donor labeling ALS-B+CTRL3 | fold CTRL3: loss 0.571 to 0.190 | 17 s | 16.9 min elapsed | about 8 min left
-[2027-01-01 10:41:03] Fit 66/96 donor labeling CTRL1+CTRL2 | fold ALS-A: loss 0.560 to 0.170 | 14 s | 17.1 min elapsed | about 8 min left
-[2027-01-01 10:41:17] Fit 67/96 donor labeling CTRL1+CTRL2 | fold ALS-B: loss 0.525 to 0.154 | 14 s | 17.4 min elapsed | about 8 min left
-[2027-01-01 10:41:34] Fit 68/96 donor labeling CTRL1+CTRL2 | fold CTRL1: loss 0.472 to 0.102 | 17 s | 17.7 min elapsed | about 7 min left
-[2027-01-01 10:41:52] Fit 69/96 donor labeling CTRL1+CTRL2 | fold CTRL2: loss 0.463 to 0.094 | 17 s | 17.9 min elapsed | about 7 min left
-[2027-01-01 10:42:08] Fit 70/96 donor labeling CTRL1+CTRL2 | fold CTRL3: loss 0.536 to 0.147 | 17 s | 18.2 min elapsed | about 7 min left
-[2027-01-01 10:42:22] Fit 71/96 donor labeling CTRL1+CTRL3 | fold ALS-A: loss 0.552 to 0.151 | 14 s | 18.5 min elapsed | about 6 min left
-[2027-01-01 10:42:36] Fit 72/96 donor labeling CTRL1+CTRL3 | fold ALS-B: loss 0.583 to 0.151 | 14 s | 18.7 min elapsed | about 6 min left
-[2027-01-01 10:42:54] Fit 73/96 donor labeling CTRL1+CTRL3 | fold CTRL1: loss 0.528 to 0.122 | 17 s | 19.0 min elapsed | about 6 min left
-[2027-01-01 10:43:11] Fit 74/96 donor labeling CTRL1+CTRL3 | fold CTRL2: loss 0.549 to 0.146 | 17 s | 19.3 min elapsed | about 6 min left
-[2027-01-01 10:43:28] Fit 75/96 donor labeling CTRL1+CTRL3 | fold CTRL3: loss 0.462 to 0.099 | 17 s | 19.5 min elapsed | about 5 min left
-[2027-01-01 10:43:42] Fit 76/96 donor labeling CTRL2+CTRL3 | fold ALS-A: loss 0.462 to 0.127 | 14 s | 19.8 min elapsed | about 5 min left
-[2027-01-01 10:43:56] Fit 77/96 donor labeling CTRL2+CTRL3 | fold ALS-B: loss 0.592 to 0.201 | 14 s | 20.0 min elapsed | about 5 min left
-[2027-01-01 10:44:13] Fit 78/96 donor labeling CTRL2+CTRL3 | fold CTRL1: loss 0.527 to 0.157 | 17 s | 20.3 min elapsed | about 5 min left
-[2027-01-01 10:44:30] Fit 79/96 donor labeling CTRL2+CTRL3 | fold CTRL2: loss 0.506 to 0.143 | 17 s | 20.6 min elapsed | about 4 min left
-[2027-01-01 10:44:47] Fit 80/96 donor labeling CTRL2+CTRL3 | fold CTRL3: loss 0.470 to 0.111 | 17 s | 20.9 min elapsed | about 4 min left
-[2027-01-01 10:45:01] Fit 81/96 donor split (true labels), seed 381998 | fold ALS-A: loss 0.507 to 0.138 | 14 s | 21.1 min elapsed | about 4 min left
-[2027-01-01 10:45:15] Fit 82/96 donor split (true labels), seed 381998 | fold ALS-B: loss 0.566 to 0.175 | 14 s | 21.3 min elapsed | about 4 min left
-[2027-01-01 10:45:32] Fit 83/96 donor split (true labels), seed 381998 | fold CTRL1: loss 0.515 to 0.159 | 17 s | 21.6 min elapsed | about 3 min left
-[2027-01-01 10:45:50] Fit 84/96 donor split (true labels), seed 381998 | fold CTRL2: loss 0.541 to 0.140 | 17 s | 21.9 min elapsed | about 3 min left
-[2027-01-01 10:46:06] Fit 85/96 donor split (true labels), seed 381998 | fold CTRL3: loss 0.531 to 0.141 | 17 s | 22.2 min elapsed | about 3 min left
-[2027-01-01 10:46:20] Fit 86/96 donor split (true labels), seed 681940 | fold ALS-A: loss 0.496 to 0.139 | 14 s | 22.4 min elapsed | about 3 min left
-[2027-01-01 10:46:34] Fit 87/96 donor split (true labels), seed 681940 | fold ALS-B: loss 0.569 to 0.168 | 14 s | 22.7 min elapsed | about 2 min left
-[2027-01-01 10:46:52] Fit 88/96 donor split (true labels), seed 681940 | fold CTRL1: loss 0.516 to 0.159 | 17 s | 22.9 min elapsed | about 2 min left
-[2027-01-01 10:47:09] Fit 89/96 donor split (true labels), seed 681940 | fold CTRL2: loss 0.541 to 0.153 | 17 s | 23.2 min elapsed | about 2 min left
-[2027-01-01 10:47:26] Fit 90/96 donor split (true labels), seed 681940 | fold CTRL3: loss 0.532 to 0.142 | 17 s | 23.5 min elapsed | about 2 min left
-[2027-01-01 10:47:26] GR-P3-10 PASS: reported (fine-tuned ResNet18, field AUC from mean tile logits; tile AUC in brackets): random tile split 0.996 (0.934); random field split 0.992 (0.924); random well split 0.903 (0.816); donor split 0.448 (0.475; exact permutation p = 0.20 over 10 donor labelings, smallest possible 0.10); donor split with further training seeds 381998 0.470, 681940 0.482; both ALS donors rank above all controls by mean held-out score: False
-[2027-01-01 10:47:26] GR-P3-11 PASS: negative control (arbitrary donor groupings, each with one control and one ALS donor): mean donor-split field AUC 0.206 over 6 groupings (range 0.035-0.449); expected at most 0.65. With five donors, leave-one-donor-out AUC sits at or below 0.5 when there is no group effect, so values under 0.5 are expected
-[2027-01-01 10:47:40] Fit 91/96 planted blur in two donors | fold ALS-A: loss 0.315 to 0.036 | 14 s | 23.8 min elapsed | about 1 min left
-[2027-01-01 10:47:54] Fit 92/96 planted blur in two donors | fold ALS-B: loss 0.318 to 0.032 | 14 s | 24.0 min elapsed | about 1 min left
-[2027-01-01 10:48:12] Fit 93/96 planted blur in two donors | fold CTRL1: loss 0.283 to 0.024 | 18 s | 24.3 min elapsed | about 1 min left
-[2027-01-01 10:48:29] Fit 94/96 planted blur in two donors | fold CTRL2: loss 0.291 to 0.028 | 17 s | 24.6 min elapsed | about 1 min left
-[2027-01-01 10:48:46] Fit 95/96 planted blur in two donors | fold CTRL3: loss 0.302 to 0.031 | 17 s | 24.9 min elapsed | about 0 min left
-[2027-01-01 10:48:46] GR-P3-12 PASS: planted control (donor structure): the DAPI blur planted in all tiles of donors ('CTRL2', 'ALS-B') (arbitrary labels) gives donor-split field AUC 0.995 (expected at least 0.75), against 0.108 for the same labels without the blur. A technical artifact shared by the labelled donors is learned and carried to unseen donors; a lower value would mean donor differences in the images hide it
-[2027-01-01 10:48:46] GR-P3-13 WARN: isogenic reading (pre-specified: isogenic scores lower than its parent lines): not as expected; model of the donor-split fold without ALS-A: mean field score parents (MUT1, MUT2 on P16) -1.27, isogenic 2.10, controls on P16 -5.98 (training donors); AUC parents vs isogenic 0.083
-[2027-01-01 10:49:06] Fit 96/96 full model (all main tiles): loss 0.542 to 0.179 | 20 s | 25.2 min elapsed | about 0 min left
-[2027-01-01 10:49:06] New lines on P28 (CNN trained on all main tiles): field AUC CTRL6 vs MUT5 and MUT6 0.671; CTRL6 mean score 0.74 (20 fields); MUT1 mean score 2.40 (20 fields); MUT5 mean score 1.29 (18 fields); MUT6 mean score 1.82 (20 fields)
-[2027-01-01 10:49:06] GR-P3-14 PASS: training: 96/96 planned fits finished, all with finite loss; training loss fell from the first to the last epoch in 96/96; median 17 s per fit, 25.2 min in total
-[2027-01-01 10:49:06] GR-P3-15 PASS: logistic regression (linear probe) convergence warnings across all fits: 0
-[2027-01-01 10:49:07] Wrote /home/wong/PyTorch_iPSC_MN_ALS/Part3/Part3_MN_1_training.svg and .png
-[2027-01-01 10:49:07] Wrote /home/wong/PyTorch_iPSC_MN_ALS/Part3/Part3_MN_2_comparison.svg and .png
-[2027-01-01 10:49:08] Wrote /home/wong/PyTorch_iPSC_MN_ALS/Part3/Part3_MN_cnn.xlsx
-[2027-01-01 10:49:08] Memory: peak RAM 6.0 GB; peak GPU memory 4.7 GB allocated, 6.7 GB reserved
-[2027-01-01 10:49:08] Guardrails: 14 PASS / 1 WARN / 0 FAIL
+[2027-01-01 11:33:34] Part3 start | root /home/wong/PyTorch_iPSC_MN_ALS
+[2027-01-01 11:33:34] GR-P3-01 PASS: Part1c guardrails report 0 FAIL, Part2 0 FAIL; tile file (20544, 3, 224, 224) uint8 matches 1284 fields x 16 tiles: True; tile table rows line up with the tile file (tile_index 0..n-1, field_index = tile_index // 16): True; field_index runs 0..n-1: True; Part2 main-set rows (886) agree with Part1c on donor, group, plate, set and QC: True
+[2027-01-01 11:33:35] GR-P3-02 PASS: torch 2.16.0+cu132, torchvision 0.29.2+cu132; GPU NVIDIA GeForce RTX 4090 (using 1 of 1); ImageNet weights (IMAGENET1K_V1) loaded; settings {'EPOCHS': 8, 'BATCH': 128, 'IMG_SIZE': 224, 'PRETRAINED': True, 'PLANT_SIGMA': 2.0}; learning rates backbone 0.0001, head 0.001, weight decay 0.0001, cosine schedule, no early stopping (the last epoch is used); deterministic algorithms on; settings that differ from the pre-specified ones: none
+[2027-01-01 11:33:35] GR-P3-03 PASS: 15194 kept tiles loaded (2.3 GB, held in GPU memory) from 1246 QC-passing fields; tiles per set isogenic 368, main 10754, new_lines 778, stress_plate 3294; main-set tiles per donor ALS-A 3226, ALS-B 3228, CTRL1 1269, CTRL2 1400, CTRL3 1631; main-set fields without kept tiles 0 (left out of the CNN and probe metrics); kept tiles in fields failing QC 0 (expected 0)
+[2027-01-01 11:33:35] GR-P3-04 PASS: technical control: 48 kept tiles recomputed from the projection file with the Part1c scaling are identical to the stored tiles in 48/48 (largest pixel difference 0; median DAPI r 1.000, against 0.011 when each tile is paired with another sampled tile)
+[2027-01-01 11:33:35] GR-P3-05 PASS: main set 886 fields (523 ALS, 363 control), 10754 tiles; 3 control and 2 ALS donors (expected 3 and 2); random field folds read from Part2 equal the folds recomputed with seed 735921: True; random well folds (80 wells) likewise, with no well in both training and test: True; stress plate P03 278 fields, 3294 tiles, donors with both conditions 5 (positive control runs)
+[2027-01-01 11:33:37] Embeddings: 15194 tiles to 1246 field means of 512 values in 2 s; wrote /home/wong/PyTorch_iPSC_MN_ALS/data/Part3_MN_field_embeddings.npy
+[2027-01-01 11:33:38] GR-P3-06 PASS: linear probe (logistic regression on frozen ImageNet ResNet18 features, field means of tile features): AUC random field split 0.824, random well split 0.730, donor split 0.418 (exact permutation p = 0.30 over 10 donor labelings); arbitrary donor groupings mean 0.217 (expected at most 0.65); stress positive control mean AUC within held-out donors 1.000 (expected at least 0.80); 886 main fields
+[2027-01-01 11:33:38] CNN: 96 fits planned, 8 epochs each, on cuda
+[2027-01-01 11:33:54] Fit 1/96 shuffled labels | fold 0: loss 0.712 to 0.507 | 16 s | 0.3 min elapsed | about 25 min left
+[2027-01-01 11:34:10] Fit 2/96 shuffled labels | fold 1: loss 0.713 to 0.529 | 16 s | 0.5 min elapsed | about 25 min left
+[2027-01-01 11:34:26] Fit 3/96 shuffled labels | fold 2: loss 0.715 to 0.522 | 16 s | 0.8 min elapsed | about 25 min left
+[2027-01-01 11:34:42] Fit 4/96 shuffled labels | fold 3: loss 0.711 to 0.518 | 16 s | 1.1 min elapsed | about 24 min left
+[2027-01-01 11:34:58] Fit 5/96 shuffled labels | fold 4: loss 0.709 to 0.521 | 16 s | 1.3 min elapsed | about 24 min left
+[2027-01-01 11:34:58] GR-P3-07 PASS: negative control (labels shuffled within each donor and plate, same ALS share in each; random field split): field AUC 0.473, expected at most 0.579 (0.5 + 4 null SE); fields without a score 0 (expected 0)
+[2027-01-01 11:35:14] Fit 6/96 planted blur, shuffled labels | fold 0: loss 0.363 to 0.044 | 16 s | 1.6 min elapsed | about 24 min left
+[2027-01-01 11:35:30] Fit 7/96 planted blur, shuffled labels | fold 1: loss 0.341 to 0.043 | 16 s | 1.9 min elapsed | about 24 min left
+[2027-01-01 11:35:46] Fit 8/96 planted blur, shuffled labels | fold 2: loss 0.356 to 0.046 | 16 s | 2.1 min elapsed | about 23 min left
+[2027-01-01 11:36:02] Fit 9/96 planted blur, shuffled labels | fold 3: loss 0.359 to 0.046 | 16 s | 2.4 min elapsed | about 23 min left
+[2027-01-01 11:36:19] Fit 10/96 planted blur, shuffled labels | fold 4: loss 0.350 to 0.047 | 16 s | 2.7 min elapsed | about 23 min left
+[2027-01-01 11:36:19] GR-P3-08 PASS: planted control (code check): the same shuffled labels and folds, with a Gaussian blur (sigma 2.0 px at 224 px) of the DAPI channel planted in every label-1 field, give field AUC 1.000 (expected at least 0.75, against 0.473 without the blur)
+[2027-01-01 11:36:23] Fit 11/96 stress positive control | fold ALS-A: loss 0.139 to 0.005 | 4 s | 2.7 min elapsed | about 21 min left
+[2027-01-01 11:36:28] Fit 12/96 stress positive control | fold ALS-B: loss 0.146 to 0.010 | 5 s | 2.8 min elapsed | about 20 min left
+[2027-01-01 11:36:33] Fit 13/96 stress positive control | fold CTRL1: loss 0.120 to 0.010 | 5 s | 2.9 min elapsed | about 19 min left
+[2027-01-01 11:36:38] Fit 14/96 stress positive control | fold CTRL2: loss 0.121 to 0.005 | 5 s | 3.0 min elapsed | about 18 min left
+[2027-01-01 11:36:43] Fit 15/96 stress positive control | fold CTRL3: loss 0.121 to 0.007 | 5 s | 3.1 min elapsed | about 17 min left
+[2027-01-01 11:36:43] GR-P3-09 PASS: positive control (osmotic stress vs untreated on P03, donor split, BIII channel empty for both classes): mean field AUC within held-out donors 1.000 (expected at least 0.80); per donor ALS-A 1.00, ALS-B 1.00, CTRL1 1.00, CTRL2 1.00, CTRL3 1.00; pooled 1.000
+[2027-01-01 11:37:00] Fit 16/96 random tile split (true labels) | fold 0: loss 0.565 to 0.189 | 17 s | 3.4 min elapsed | about 17 min left
+[2027-01-01 11:37:18] Fit 17/96 random tile split (true labels) | fold 1: loss 0.561 to 0.191 | 17 s | 3.7 min elapsed | about 17 min left
+[2027-01-01 11:37:35] Fit 18/96 random tile split (true labels) | fold 2: loss 0.569 to 0.196 | 17 s | 3.9 min elapsed | about 17 min left
+[2027-01-01 11:37:52] Fit 19/96 random tile split (true labels) | fold 3: loss 0.576 to 0.188 | 17 s | 4.2 min elapsed | about 17 min left
+[2027-01-01 11:38:09] Fit 20/96 random tile split (true labels) | fold 4: loss 0.566 to 0.180 | 17 s | 4.5 min elapsed | about 17 min left
+[2027-01-01 11:38:26] Fit 21/96 random field split (true labels) | fold 0: loss 0.564 to 0.189 | 17 s | 4.8 min elapsed | about 17 min left
+[2027-01-01 11:38:43] Fit 22/96 random field split (true labels) | fold 1: loss 0.554 to 0.182 | 17 s | 5.1 min elapsed | about 17 min left
+[2027-01-01 11:39:01] Fit 23/96 random field split (true labels) | fold 2: loss 0.563 to 0.177 | 17 s | 5.4 min elapsed | about 17 min left
+[2027-01-01 11:39:18] Fit 24/96 random field split (true labels) | fold 3: loss 0.564 to 0.184 | 17 s | 5.7 min elapsed | about 17 min left
+[2027-01-01 11:39:36] Fit 25/96 random field split (true labels) | fold 4: loss 0.572 to 0.186 | 17 s | 6.0 min elapsed | about 17 min left
+[2027-01-01 11:39:53] Fit 26/96 random well split (true labels) | fold 0: loss 0.557 to 0.176 | 17 s | 6.2 min elapsed | about 17 min left
+[2027-01-01 11:40:11] Fit 27/96 random well split (true labels) | fold 1: loss 0.544 to 0.170 | 18 s | 6.5 min elapsed | about 17 min left
+[2027-01-01 11:40:28] Fit 28/96 random well split (true labels) | fold 2: loss 0.564 to 0.179 | 17 s | 6.8 min elapsed | about 17 min left
+[2027-01-01 11:40:45] Fit 29/96 random well split (true labels) | fold 3: loss 0.546 to 0.167 | 17 s | 7.1 min elapsed | about 16 min left
+[2027-01-01 11:41:03] Fit 30/96 random well split (true labels) | fold 4: loss 0.565 to 0.186 | 17 s | 7.4 min elapsed | about 16 min left
+[2027-01-01 11:41:19] Fit 31/96 donor split (true labels) | fold ALS-A: loss 0.494 to 0.145 | 16 s | 7.7 min elapsed | about 16 min left
+[2027-01-01 11:41:35] Fit 32/96 donor split (true labels) | fold ALS-B: loss 0.586 to 0.174 | 16 s | 7.9 min elapsed | about 16 min left
+[2027-01-01 11:41:53] Fit 33/96 donor split (true labels) | fold CTRL1: loss 0.523 to 0.155 | 18 s | 8.2 min elapsed | about 16 min left
+[2027-01-01 11:42:11] Fit 34/96 donor split (true labels) | fold CTRL2: loss 0.525 to 0.143 | 18 s | 8.5 min elapsed | about 16 min left
+[2027-01-01 11:42:29] Fit 35/96 donor split (true labels) | fold CTRL3: loss 0.541 to 0.149 | 18 s | 8.8 min elapsed | about 15 min left
+[2027-01-01 11:42:43] Fit 36/96 donor labeling ALS-A+CTRL1 | fold ALS-A: loss 0.491 to 0.107 | 14 s | 9.1 min elapsed | about 15 min left
+[2027-01-01 11:42:57] Fit 37/96 donor labeling ALS-A+CTRL1 | fold ALS-B: loss 0.604 to 0.202 | 14 s | 9.3 min elapsed | about 15 min left
+[2027-01-01 11:43:14] Fit 38/96 donor labeling ALS-A+CTRL1 | fold CTRL1: loss 0.613 to 0.219 | 17 s | 9.6 min elapsed | about 15 min left
+[2027-01-01 11:43:32] Fit 39/96 donor labeling ALS-A+CTRL1 | fold CTRL2: loss 0.644 to 0.250 | 17 s | 9.9 min elapsed | about 14 min left
+[2027-01-01 11:43:48] Fit 40/96 donor labeling ALS-A+CTRL1 | fold CTRL3: loss 0.609 to 0.227 | 17 s | 10.2 min elapsed | about 14 min left
+[2027-01-01 11:44:02] Fit 41/96 donor labeling ALS-A+CTRL2 | fold ALS-A: loss 0.466 to 0.113 | 14 s | 10.4 min elapsed | about 14 min left
+[2027-01-01 11:44:17] Fit 42/96 donor labeling ALS-A+CTRL2 | fold ALS-B: loss 0.576 to 0.154 | 14 s | 10.6 min elapsed | about 14 min left
+[2027-01-01 11:44:35] Fit 43/96 donor labeling ALS-A+CTRL2 | fold CTRL1: loss 0.598 to 0.198 | 18 s | 10.9 min elapsed | about 13 min left
+[2027-01-01 11:44:53] Fit 44/96 donor labeling ALS-A+CTRL2 | fold CTRL2: loss 0.599 to 0.193 | 18 s | 11.2 min elapsed | about 13 min left
+[2027-01-01 11:45:10] Fit 45/96 donor labeling ALS-A+CTRL2 | fold CTRL3: loss 0.516 to 0.167 | 17 s | 11.5 min elapsed | about 13 min left
+[2027-01-01 11:45:24] Fit 46/96 donor labeling ALS-A+CTRL3 | fold ALS-A: loss 0.479 to 0.106 | 14 s | 11.8 min elapsed | about 13 min left
+[2027-01-01 11:45:38] Fit 47/96 donor labeling ALS-A+CTRL3 | fold ALS-B: loss 0.534 to 0.153 | 14 s | 12.0 min elapsed | about 13 min left
+[2027-01-01 11:45:56] Fit 48/96 donor labeling ALS-A+CTRL3 | fold CTRL1: loss 0.550 to 0.196 | 18 s | 12.3 min elapsed | about 12 min left
+[2027-01-01 11:46:13] Fit 49/96 donor labeling ALS-A+CTRL3 | fold CTRL2: loss 0.501 to 0.176 | 17 s | 12.6 min elapsed | about 12 min left
+[2027-01-01 11:46:30] Fit 50/96 donor labeling ALS-A+CTRL3 | fold CTRL3: loss 0.549 to 0.184 | 17 s | 12.9 min elapsed | about 12 min left
+[2027-01-01 11:46:45] Fit 51/96 donor labeling ALS-B+CTRL1 | fold ALS-A: loss 0.456 to 0.126 | 14 s | 13.1 min elapsed | about 12 min left
+[2027-01-01 11:46:59] Fit 52/96 donor labeling ALS-B+CTRL1 | fold ALS-B: loss 0.439 to 0.087 | 14 s | 13.3 min elapsed | about 11 min left
+[2027-01-01 11:47:16] Fit 53/96 donor labeling ALS-B+CTRL1 | fold CTRL1: loss 0.510 to 0.166 | 18 s | 13.6 min elapsed | about 11 min left
+[2027-01-01 11:47:34] Fit 54/96 donor labeling ALS-B+CTRL1 | fold CTRL2: loss 0.516 to 0.172 | 17 s | 13.9 min elapsed | about 11 min left
+[2027-01-01 11:47:51] Fit 55/96 donor labeling ALS-B+CTRL1 | fold CTRL3: loss 0.536 to 0.168 | 17 s | 14.2 min elapsed | about 11 min left
+[2027-01-01 11:48:05] Fit 56/96 donor labeling ALS-B+CTRL2 | fold ALS-A: loss 0.532 to 0.151 | 14 s | 14.4 min elapsed | about 10 min left
+[2027-01-01 11:48:19] Fit 57/96 donor labeling ALS-B+CTRL2 | fold ALS-B: loss 0.516 to 0.127 | 14 s | 14.7 min elapsed | about 10 min left
+[2027-01-01 11:48:36] Fit 58/96 donor labeling ALS-B+CTRL2 | fold CTRL1: loss 0.559 to 0.196 | 17 s | 15.0 min elapsed | about 10 min left
+[2027-01-01 11:48:53] Fit 59/96 donor labeling ALS-B+CTRL2 | fold CTRL2: loss 0.547 to 0.191 | 17 s | 15.3 min elapsed | about 10 min left
+[2027-01-01 11:49:10] Fit 60/96 donor labeling ALS-B+CTRL2 | fold CTRL3: loss 0.618 to 0.228 | 17 s | 15.5 min elapsed | about 9 min left
+[2027-01-01 11:49:24] Fit 61/96 donor labeling ALS-B+CTRL3 | fold ALS-A: loss 0.562 to 0.173 | 14 s | 15.8 min elapsed | about 9 min left
+[2027-01-01 11:49:38] Fit 62/96 donor labeling ALS-B+CTRL3 | fold ALS-B: loss 0.572 to 0.155 | 14 s | 16.0 min elapsed | about 9 min left
+[2027-01-01 11:49:56] Fit 63/96 donor labeling ALS-B+CTRL3 | fold CTRL1: loss 0.612 to 0.201 | 17 s | 16.3 min elapsed | about 9 min left
+[2027-01-01 11:50:13] Fit 64/96 donor labeling ALS-B+CTRL3 | fold CTRL2: loss 0.646 to 0.249 | 18 s | 16.6 min elapsed | about 8 min left
+[2027-01-01 11:50:30] Fit 65/96 donor labeling ALS-B+CTRL3 | fold CTRL3: loss 0.571 to 0.190 | 17 s | 16.9 min elapsed | about 8 min left
+[2027-01-01 11:50:44] Fit 66/96 donor labeling CTRL1+CTRL2 | fold ALS-A: loss 0.560 to 0.170 | 14 s | 17.1 min elapsed | about 8 min left
+[2027-01-01 11:50:58] Fit 67/96 donor labeling CTRL1+CTRL2 | fold ALS-B: loss 0.525 to 0.154 | 14 s | 17.3 min elapsed | about 8 min left
+[2027-01-01 11:51:16] Fit 68/96 donor labeling CTRL1+CTRL2 | fold CTRL1: loss 0.472 to 0.102 | 17 s | 17.6 min elapsed | about 7 min left
+[2027-01-01 11:51:33] Fit 69/96 donor labeling CTRL1+CTRL2 | fold CTRL2: loss 0.463 to 0.094 | 18 s | 17.9 min elapsed | about 7 min left
+[2027-01-01 11:51:51] Fit 70/96 donor labeling CTRL1+CTRL2 | fold CTRL3: loss 0.536 to 0.147 | 17 s | 18.2 min elapsed | about 7 min left
+[2027-01-01 11:52:05] Fit 71/96 donor labeling CTRL1+CTRL3 | fold ALS-A: loss 0.552 to 0.151 | 14 s | 18.4 min elapsed | about 6 min left
+[2027-01-01 11:52:19] Fit 72/96 donor labeling CTRL1+CTRL3 | fold ALS-B: loss 0.583 to 0.151 | 14 s | 18.7 min elapsed | about 6 min left
+[2027-01-01 11:52:37] Fit 73/96 donor labeling CTRL1+CTRL3 | fold CTRL1: loss 0.528 to 0.122 | 18 s | 19.0 min elapsed | about 6 min left
+[2027-01-01 11:52:54] Fit 74/96 donor labeling CTRL1+CTRL3 | fold CTRL2: loss 0.549 to 0.146 | 17 s | 19.3 min elapsed | about 6 min left
+[2027-01-01 11:53:11] Fit 75/96 donor labeling CTRL1+CTRL3 | fold CTRL3: loss 0.462 to 0.099 | 17 s | 19.5 min elapsed | about 5 min left
+[2027-01-01 11:53:25] Fit 76/96 donor labeling CTRL2+CTRL3 | fold ALS-A: loss 0.462 to 0.127 | 14 s | 19.8 min elapsed | about 5 min left
+[2027-01-01 11:53:39] Fit 77/96 donor labeling CTRL2+CTRL3 | fold ALS-B: loss 0.592 to 0.201 | 14 s | 20.0 min elapsed | about 5 min left
+[2027-01-01 11:53:56] Fit 78/96 donor labeling CTRL2+CTRL3 | fold CTRL1: loss 0.527 to 0.157 | 18 s | 20.3 min elapsed | about 5 min left
+[2027-01-01 11:54:14] Fit 79/96 donor labeling CTRL2+CTRL3 | fold CTRL2: loss 0.506 to 0.143 | 17 s | 20.6 min elapsed | about 4 min left
+[2027-01-01 11:54:30] Fit 80/96 donor labeling CTRL2+CTRL3 | fold CTRL3: loss 0.470 to 0.111 | 17 s | 20.9 min elapsed | about 4 min left
+[2027-01-01 11:54:44] Fit 81/96 donor split (true labels), seed 381998 | fold ALS-A: loss 0.507 to 0.138 | 14 s | 21.1 min elapsed | about 4 min left
+[2027-01-01 11:54:59] Fit 82/96 donor split (true labels), seed 381998 | fold ALS-B: loss 0.566 to 0.175 | 14 s | 21.3 min elapsed | about 4 min left
+[2027-01-01 11:55:16] Fit 83/96 donor split (true labels), seed 381998 | fold CTRL1: loss 0.515 to 0.159 | 18 s | 21.6 min elapsed | about 3 min left
+[2027-01-01 11:55:34] Fit 84/96 donor split (true labels), seed 381998 | fold CTRL2: loss 0.541 to 0.140 | 17 s | 21.9 min elapsed | about 3 min left
+[2027-01-01 11:55:50] Fit 85/96 donor split (true labels), seed 381998 | fold CTRL3: loss 0.531 to 0.141 | 17 s | 22.2 min elapsed | about 3 min left
+[2027-01-01 11:56:05] Fit 86/96 donor split (true labels), seed 681940 | fold ALS-A: loss 0.496 to 0.139 | 14 s | 22.4 min elapsed | about 3 min left
+[2027-01-01 11:56:19] Fit 87/96 donor split (true labels), seed 681940 | fold ALS-B: loss 0.569 to 0.168 | 14 s | 22.7 min elapsed | about 2 min left
+[2027-01-01 11:56:36] Fit 88/96 donor split (true labels), seed 681940 | fold CTRL1: loss 0.516 to 0.159 | 18 s | 23.0 min elapsed | about 2 min left
+[2027-01-01 11:56:53] Fit 89/96 donor split (true labels), seed 681940 | fold CTRL2: loss 0.541 to 0.153 | 17 s | 23.3 min elapsed | about 2 min left
+[2027-01-01 11:57:10] Fit 90/96 donor split (true labels), seed 681940 | fold CTRL3: loss 0.532 to 0.142 | 17 s | 23.5 min elapsed | about 2 min left
+[2027-01-01 11:57:10] GR-P3-10 PASS: reported (fine-tuned ResNet18, field AUC from mean tile logits; tile AUC in brackets): random tile split 0.996 (0.934); random field split 0.992 (0.924); random well split 0.903 (0.816); donor split 0.448 (0.475; exact permutation p = 0.20 over 10 donor labelings, smallest possible 0.10); donor split with further training seeds 381998 0.470, 681940 0.482; both ALS donors rank above all controls by mean held-out score: False
+[2027-01-01 11:57:10] GR-P3-11 PASS: negative control (arbitrary donor groupings, each with one control and one ALS donor): mean donor-split field AUC 0.206 over 6 groupings (range 0.035-0.449); expected at most 0.65
+[2027-01-01 11:57:25] Fit 91/96 planted blur in two donors | fold ALS-A: loss 0.315 to 0.036 | 14 s | 23.8 min elapsed | about 1 min left
+[2027-01-01 11:57:39] Fit 92/96 planted blur in two donors | fold ALS-B: loss 0.318 to 0.032 | 14 s | 24.0 min elapsed | about 1 min left
+[2027-01-01 11:57:57] Fit 93/96 planted blur in two donors | fold CTRL1: loss 0.283 to 0.024 | 18 s | 24.3 min elapsed | about 1 min left
+[2027-01-01 11:58:14] Fit 94/96 planted blur in two donors | fold CTRL2: loss 0.291 to 0.028 | 17 s | 24.6 min elapsed | about 1 min left
+[2027-01-01 11:58:32] Fit 95/96 planted blur in two donors | fold CTRL3: loss 0.302 to 0.031 | 17 s | 24.9 min elapsed | about 0 min left
+[2027-01-01 11:58:32] GR-P3-12 PASS: planted control (donor structure): the DAPI blur planted in all tiles of donors ('CTRL2', 'ALS-B') (arbitrary labels) gives donor-split field AUC 0.995 (expected at least 0.75), against 0.108 for the same labels without the blur
+[2027-01-01 11:58:32] GR-P3-13 WARN: isogenic reading (pre-specified: isogenic scores lower than its parent lines): not as expected; model of the donor-split fold without ALS-A: mean field score parents (MUT1, MUT2 on P16) -1.27, isogenic 2.10, controls on P16 -5.98 (training donors); AUC parents vs isogenic 0.083
+[2027-01-01 11:58:51] Fit 96/96 full model (all main tiles): loss 0.542 to 0.179 | 20 s | 25.2 min elapsed | about 0 min left
+[2027-01-01 11:58:51] New lines on P28 (CNN trained on all main tiles): field AUC CTRL6 vs MUT5 and MUT6 0.671; CTRL6 mean score 0.74 (20 fields); MUT1 mean score 2.40 (20 fields); MUT5 mean score 1.29 (18 fields); MUT6 mean score 1.82 (20 fields)
+[2027-01-01 11:58:51] GR-P3-14 PASS: training: 96/96 planned fits finished, all with finite loss; training loss fell from the first to the last epoch in 96/96; median 17 s per fit, 25.2 min in total
+[2027-01-01 11:58:51] GR-P3-15 PASS: logistic regression (linear probe) convergence warnings across all fits: 0
+[2027-01-01 11:58:52] Wrote /home/wong/PyTorch_iPSC_MN_ALS/Part3/Part3_MN_1_training.svg and .png
+[2027-01-01 11:58:52] Wrote /home/wong/PyTorch_iPSC_MN_ALS/Part3/Part3_MN_2_comparison.svg and .png
+[2027-01-01 11:58:53] Wrote /home/wong/PyTorch_iPSC_MN_ALS/Part3/Part3_MN_cnn.xlsx
+[2027-01-01 11:58:53] Memory: peak RAM 6.0 GB; peak GPU memory 4.7 GB allocated, 6.7 GB reserved
+[2027-01-01 11:58:53] Guardrails: 14 PASS / 1 WARN / 0 FAIL

@@ -364,8 +364,7 @@ def main():
     same = int((df["n_nuclei"].to_numpy() == use["n_nuclei"].to_numpy()).sum())
     frac_same = same / len(df)
     guard("GR-P2-03", "PASS" if frac_same == 1 else ("WARN" if frac_same >= 0.99 else "FAIL"),
-          f"technical control: nuclei count recomputed here equals the Part1c count in {same}/{len(df)} fields "
-          f"(checks that table rows and projection rows line up)")
+          f"technical control: nuclei count recomputed here equals the Part1c count in {same}/{len(df)} fields")
 
     # 3. main set
     main_m = (df["set"] == "main") & (df["condition"] == "untreated") & df["group"].isin(["control", "als"])
@@ -393,8 +392,7 @@ def main():
     _, hi_b = null_band(y_shuf)
     guard("GR-P2-05", "PASS" if auc_shuf <= hi_b else "FAIL",
           f"negative control (labels shuffled within each donor and plate, same ALS share in each; random split): "
-          f"AUC {auc_shuf:.3f}, expected at most {hi_b:.3f} (0.5 + 4 null SE). A higher value would mean leakage "
-          f"in the code; values below 0.5 are the usual small downward bias of cross-validation under no signal")
+          f"AUC {auc_shuf:.3f}, expected at most {hi_b:.3f} (0.5 + 4 null SE)")
 
     # 5. planted control
     don_list = sorted(dons["donor"])
@@ -410,7 +408,7 @@ def main():
     auc_clean = roc_auc_score(y_pl, s_clean)
     guard("GR-P2-06", "PASS" if auc_clean >= 0.75 else "FAIL",
           f"planted control (code check): a {PLANT_SHIFT} SD signal planted for donors {pl_group} (arbitrary labels), "
-          f"with the real feature rows shuffled so that they carry no donor identity, gives donor-split AUC "
+          f"with the real feature rows shuffled, gives donor-split AUC "
           f"{auc_clean:.3f} (expected at least 0.75)")
     X_pl = np.column_stack([X, planted])
     s_pl, _ = cv_scores(X_pl, y_pl, donor_splits(g))
@@ -422,8 +420,7 @@ def main():
     guard("GR-P2-07", "PASS" if auc_pl >= 0.75 else "WARN",
           f"planted control (real features): the same planted signal next to the real features gives donor-split "
           f"AUC {auc_pl:.3f} (expected at least 0.75), against {auc_pl0:.3f} without the planted column; planted "
-          f"coefficient rank {rank_pl} of {len(ct_pl)}. A lower value means donor differences in the real "
-          f"features hide a shared signal of this size")
+          f"coefficient rank {rank_pl} of {len(ct_pl)}")
 
     # 6. stress positive control (P03, no BIII)
     sdf = df[df["set"] == "stress_plate"].reset_index(drop=True)
@@ -483,8 +480,7 @@ def main():
     guard("GR-P2-10", "PASS" if neg_mean <= NEG_MAX else "WARN",
           f"negative control (arbitrary donor groupings, each with one control and one ALS donor): mean "
           f"donor-split AUC {neg_mean:.3f} over {len(neg)} groupings (range {neg.min():.3f}-{neg.max():.3f}); "
-          f"expected at most {NEG_MAX}. With five donors, leave-one-donor-out AUC sits at or below 0.5 when "
-          f"there is no group effect, so values under 0.5 are expected")
+          f"expected at most {NEG_MAX}")
 
     # 8. isogenic line and new lines
     iso_donor = df.loc[df["group"] == "isogenic", "donor"].unique()
