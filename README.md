@@ -6,6 +6,8 @@ Here, each image field was scored for ALS using: (i) handcrafted features with l
 
 The original study used 10-fold cross-validation on shuffled images. The well and donor splits here also test wells and donors that the models had not seen. 
 
+The guardrail ledger and the positive, negative, and planted controls follow the design of my CEP-IP/CMRF pipeline ([CEP-IP_with_CMRF_in_SEA-AD](https://github.com/kahkengwong/CEP-IP_with_CMRF_in_SEA-AD)). My QuPath reanalysis of TRPM4 immunohistochemistry ([QuPath_TRPM4_IHC](https://github.com/kahkengwong/QuPath_TRPM4_IHC)) uses the same layout of numbered Parts.
+
 ## Data
 
 | Source | Content | Fields |
