@@ -4,7 +4,7 @@ This repository reanalyses the fluorescence images of iPSC-derived motor neurons
 
 Here, each image field was scored for ALS using: (i) handcrafted features with logistic regression; (ii) logistic regression on frozen ImageNet ResNet18 features; (iii) ResNet18 fine-tuned in PyTorch. Each score was tested with random splits and with whole donors held out, alongside positive, negative, planted, and technical controls. 
 
-The original study used 10-fold cross-validation on shuffled images. The well and donor splits here also test wells and donors that the models had not seen.
+The original study used 10-fold cross-validation on shuffled images. The well and donor splits here also test wells and donors that the models had not seen. 
 
 ## Data
 
