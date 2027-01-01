@@ -1,8 +1,8 @@
 # Image-based classification of iPSC-derived motor neurons from VCP-mutant ALS donors
 
-This repository reanalyses the fluorescence images of iPSC-derived motor neurons from Verzat et al., *Neuropathology and Applied Neurobiology* 2022;48(2):e12770 ([doi:10.1111/nan.12770](https://doi.org/10.1111/nan.12770)). The neurons were grown from healthy donors and from donors with VCP mutations that cause amyotrophic lateral sclerosis (ALS). 
+This repository reanalyses the fluorescence images of iPSC-derived motor neurons from Verzat et al., *Neuropathology and Applied Neurobiology* 2022;48(2):e12770 ([doi:10.1111/nan.12770](https://doi.org/10.1111/nan.12770)). The neurons were grown from healthy donors and from donors with VCP mutations that cause amyotrophic lateral sclerosis (ALS).
 
-Here, each image field was scored for ALS using: (i) manually curated features with logistic regression; (ii) logistic regression on frozen ImageNet ResNet18 features; (iii) ResNet18 fine-tuned in PyTorch. Each score was tested with random splits and with whole donors held out, alongside positive, negative, planted, and technical controls.
+Here, each image field was scored for ALS using: (i) handcrafted features with logistic regression; (ii) logistic regression on frozen ImageNet ResNet18 features; (iii) ResNet18 fine-tuned in PyTorch. Each score was tested with random splits and with whole donors held out, alongside positive, negative, planted, and technical controls.
 
 ## Data
 
@@ -20,7 +20,7 @@ Here, each image field was scored for ALS using: (i) manually curated features w
 | Isogenic | ALS-A | MUT_ISOGENIC | R155C corrected | P16 only |
 | New lines | CTRL6 and ALS-C | CTRL6; MUT5, MUT6 | none; VCP R191Q | P28 only, never used for training |
 
-I used three channels: DAPI, βIII-tubulin, and TDP-43. Plate P03 has no βIII-tubulin stain. The images are reused under the CC BY 4.0 licence of the data set. Parts 1a and 1b save them in `data/`, which is not tracked here (about 23 GB including the processed arrays).
+I used three channels: DAPI, βIII-tubulin, and TDP-43. Plate P03 has no βIII-tubulin stain. I followed the original authors' exclusions (CTRL4, CTRL5, and the P11 CTRL1 wells). The images are reused under the CC BY 4.0 licence of the data set. Parts 1a and 1b save them in `data/`, which is not tracked here (about 23 GB including the processed arrays).
 
 ## Pipeline
 
@@ -56,32 +56,18 @@ On my connection the Zenodo download took 3.8 hours. Part 3 took 21 minutes on t
 
 ## Settings
 
-- Images: maximum projection of the two middle z-planes, scaled per plate between the 0.5th and 99.8th percentiles, then cut into 16 tiles of 270 px and resized to 224 px. Tiles with under 0.3% nuclear area, or under 1% βIII-tubulin area where stained, were dropped.
-- Field QC: fields with fewer than 10 nuclei or under 0.5% βIII-tubulin area were marked empty. Fields with a DAPI focus score below a quarter of the plate median were marked out of focus.
-- Models: an L2 logistic regression (C = 1, balanced classes) on the handcrafted features and on the frozen ResNet18 features averaged per field. The fine-tuned ResNet18 started from ImageNet weights and trained for 8 epochs (AdamW, learning rates 1e-4 for the backbone and 1e-3 for the output layer, cosine schedule, batch 128, class-balanced loss, flips and 90° rotations) with deterministic algorithms on. I used the last epoch and averaged the tile logits of each field.
-- Splits: random tile and random field splits (5 folds each, with the same field folds in Parts 2 and 3), and a donor split that leaves one donor out. I treat the donor split as the main test, because it shows how a model does on donors it has not seen.
-- Inference: an exact permutation over the 10 ways of labelling two of the five donors as ALS. The smallest possible p is 0.10.
-- Pre-specified readings: the stress control reaches an AUC of at least 0.80 within held-out donors; the arbitrary donor groupings average 0.65 or less; and the isogenic line scores below its parent lines. The second reading began as a band from 0.35 to 0.65. I removed the lower bound before the real data were analysed, after simulations showed that leave-one-donor-out AUC sits well below 0.5 with five donors and no effect.
-- Seeds: 735921 (splits), 482617 (CNN), 908213 (controls), 169054 (bootstrap), and 374096 and 100272 (Part 1c).
+- **Images and QC.** Each field was the maximum projection of the two middle z-planes, scaled per plate between the 0.5th and 99.8th percentiles and cut into 16 tiles of 270 px, which were resized to 224 px. Fields failed QC if they had fewer than 10 nuclei, under 0.5% βIII-tubulin area, or a DAPI focus score below a quarter of the plate median. Tiles with under 0.3% nuclear area, or under 1% βIII-tubulin area where stained, were dropped.
+- **Models.** Logistic regression (L2, C = 1, balanced classes) was fitted to the handcrafted features and to the frozen ResNet18 features averaged per field. The fine-tuned ResNet18 started from ImageNet weights and trained for 8 epochs (AdamW, learning rates 1e-4 for the backbone and 1e-3 for the head, cosine schedule, batch 128, class-balanced loss, flips and 90° rotations, deterministic algorithms). Its field score was the mean tile logit at the last epoch.
+- **Splits and inference.** Random tile and random field splits used 5 folds (the same field folds in Parts 2 and 3), and the donor split left out one donor at a time. I treat the donor split as the main test because it uses unseen donors, and its p value comes from an exact permutation over the 10 ways of labelling two of the five donors as ALS.
+- **Pre-specified readings.** The stress control reaches an AUC of at least 0.80 within held-out donors, the arbitrary groupings average 0.65 or less, and the isogenic line scores below its parents. I first set the second reading as a band from 0.35 to 0.65 and dropped the lower bound before analysing the real data, because simulations showed that leave-one-donor-out AUC falls well below 0.5 with five donors and no effect.
+- **Seeds.** 735921 (splits), 482617 (CNN), 908213 (controls), 169054 (bootstrap), and 374096 and 100272 (Part 1c).
 
 ## Controls
 
-- **Positive control.** Osmotic stress against untreated wells on P03, with donors held out and the AUC taken within each held-out donor. These models use DAPI and TDP-43 only.
-- **Negative controls.** Labels shuffled within each donor and plate, and six arbitrary groupings that each pair one control donor with one ALS donor.
-- **Planted controls.** Blurred, empty, and noisy fields in Part 1c; a 2 SD signal for two arbitrary donors in Part 2; a DAPI blur (sigma 2 px) in Part 3; and a score with a known correlation to nuclei count in Part 4.
-- **Technical controls.** A channel-order check (TDP-43 should be more nuclear than βIII-tubulin), tiles rebuilt from the projections, nuclei recounted in Part 2, and the donor-split scores of all three methods recomputed in Part 4.
-- **Clone reference.** The isogenic line is judged against the gap between its two parent clones, MUT1 and MUT2.
-
-## Limitations
-
-- The main set has only five donors (three control and two ALS). The donor split's permutation p therefore cannot go below 0.10.
-- Each ALS donor has two clones and each control one line. Donor, line, and genotype cannot be separated, and the lines sit unevenly on the plates.
-- The stress control runs on P03 without βIII-tubulin and with its own models. It shows that a strong image change can reach unseen donors, but it does not test the ALS models.
-- The new lines come from one plate, with one new control line (20 fields). CTRL6 and ALS-C share sex and the age label "fetal", and IDR does not say whether they are the same person.
-- P29 is listed as day 6 in vitro in the Zenodo table and day 17 in IDR. I kept it. The original authors' exclusions (CTRL4, CTRL5, and the P11 CTRL1 wells) were followed.
-- The tile rule lets some nearly empty tiles through, and the fine-tuned CNN gives them extreme scores.
-- The CNN settings were fixed in advance and not tuned.
-- The Part 4 comparisons were designed after I had seen the Part 3 results, and are reported as observed.
+- **Positive control.** Osmotic stress against untreated wells on P03 (DAPI and TDP-43 only), with the AUC taken within each held-out donor.
+- **Negative controls.** Labels shuffled within donor and plate, and six arbitrary groupings that each pair one control donor with one ALS donor. The gap between the parent clones MUT1 and MUT2, which share the mutation, is the reference for the isogenic line.
+- **Planted controls.** Blurred, empty, and noisy fields (Part 1c), a 2 SD signal in two arbitrary donors (Part 2), a DAPI blur of sigma 2 px (Part 3), and a score with a known correlation to nuclei count (Part 4).
+- **Technical controls.** A channel-order check (TDP-43 more nuclear than βIII-tubulin), tiles rebuilt from the projections, nuclei recounted in Part 2, and the donor-split scores of all three methods recomputed in Part 4.
 
 ## Results
 
@@ -156,6 +142,14 @@ Within donors, fields with more nuclei tended to score more ALS-like, with 13 of
 **Close-ups of the CNN scores.** The four highest-scoring (left) and lowest-scoring (right) held-out tiles of each donor, one per field. The top ALS-B tiles are dense clusters of nuclei. In CTRL1, the top tiles are nearly empty, and the bottom tiles are crowded with bright TDP-43 nuclei.
 
 Full results are in the Part 2, 3, and 4 workbooks, with the data behind each plot in its own sheet.
+
+## Limitations
+
+- The main set has five donors (three control and two ALS), which puts the floor of the donor-split p at 0.10. Each ALS donor has two clones and each control donor one line, and the lines sit unevenly on the plates. Donor, line, and genotype therefore cannot be separated.
+- The stress control, with its own models on P03, shows that a strong image change can reach unseen donors but does not test the ALS models.
+- The new lines come from one plate with one new control line (20 fields). CTRL6 and ALS-C share sex and the age label "fetal", and IDR does not say whether they are the same person.
+- P29 is dated day 6 in vitro in the Zenodo table and day 17 in IDR, and I kept it. The tile rule also lets some nearly empty tiles through, and the CNN gives them extreme scores.
+- I fixed the CNN settings in advance without tuning. The Part 4 comparisons were designed after I had seen the Part 3 results and are reported as observed.
 
 ## Citation
 
